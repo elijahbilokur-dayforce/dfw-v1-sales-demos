@@ -1,0 +1,224 @@
+/* =====================================================================
+   FLEX WORK V1 · linear demo presenter chrome
+   ---------------------------------------------------------------------
+   Everest-styled step controls + presenter notes for Linear Demo.html.
+   Layout glue only — every value is an Everest token; the controls
+   themselves are Everest components (see linear-notes.jsx).
+
+   The dock is minimal and DIM at rest, always on the page in the
+   bottom-right corner, and reveals to full strength on hover or
+   keyboard focus — the same affordance the sales reference deck uses
+   for its floating Back / Next / Notes cluster.
+   ===================================================================== */
+
+/* z-index 50 keeps the dock under the V1 mobile drawer (70), its scrim and
+   the top-bar menus (60), and over the fixed page footer (30). The Everest
+   SidePanel portals its own layer above all of these. The dock rides just
+   above the fixed V1 footer and shifts left with the content while the
+   notes are docked open. */
+.ldemo-dock{position:fixed;right:var(--evr-spacing-sm);bottom:calc(var(--evr-spacing-2xl) + var(--evr-spacing-4xs));z-index:50;display:flex;align-items:stretch;gap:var(--evr-spacing-2xs);transition:right 220ms ease}
+.ldemo-dock-pill{display:flex;align-items:center;gap:var(--evr-spacing-4xs);padding:var(--evr-spacing-4xs);border-radius:var(--evr-radius-lg);background:var(--evr-surfaces-secondary-inverse-default);opacity:.5;transition:opacity 140ms ease}
+.ldemo-dock-pill--notes{padding-inline:var(--evr-spacing-2xs)}
+/* This bundle's tertiary Button underlines its label; the user's ask is a
+   plain white text button — clear it on the author-owned id. */
+#ldemo-notes-toggle,#ldemo-notes-toggle *{text-decoration:none}
+/* Single hover surface: the pill is the button. Kill the inner control's
+   own hover / press / focus paint so only the parent pill reacts (its
+   focus-within brightening doubles as the focus indicator). */
+#ldemo-notes-toggle,#ldemo-notes-toggle:hover,#ldemo-notes-toggle:active,#ldemo-notes-toggle:focus,#ldemo-notes-toggle:focus-visible{background:transparent;box-shadow:none;outline:none}
+#ldemo-notes-toggle::before,#ldemo-notes-toggle::after{display:none}
+.ldemo-dock-pill:hover,.ldemo-dock-pill:focus-within{opacity:1}
+
+/* The SidePanel portals to <body>, outside the V1 app root — give the
+   panel the Everest base font, and make it read as part of the UI:
+   no elevation shadow, a hairline side border instead. */
+#ldemo-notes-panel{font-family:var(--evr-font-family-body);color:var(--evr-content-primary-default);box-shadow:none;border-left:1px solid var(--evr-borders-decorative-lowemp)}
+/* Header matches the V1 top nav height (--proto-topbar-h: 52px — defined on
+   .proto-app, out of reach of this portal, hence the literal). */
+#ldemo-notes-header{box-sizing:border-box;height:52px;min-height:52px;padding-block:0;display:flex;align-items:center}
+
+/* Presenter notes — SidePanel body / footer content. The panel's own
+   sections carry the 24px inset; this is inner rhythm only. */
+.ldemo-notes{display:flex;flex-direction:column;gap:var(--evr-spacing-xs)}
+.ldemo-notes-meta{color:var(--evr-content-primary-lowemp)}
+.ldemo-notes-tags{display:flex;flex-wrap:wrap;gap:var(--evr-spacing-3xs)}
+.ldemo-notes-label{color:var(--evr-content-primary-lowemp);margin-block-end:var(--evr-spacing-4xs)}
+.ldemo-notes-action{color:var(--evr-content-primary-default)}
+.ldemo-notes-foot{display:flex;flex-direction:column;gap:var(--evr-spacing-2xs);width:100%}
+.ldemo-notes-step{color:var(--evr-content-primary-default)}
+.ldemo-notes-btns{display:flex;gap:var(--evr-spacing-2xs)}
+.ldemo-notes-btns>*{flex:1 1 0}
+
+/* Docked notes — while open on desktop the page content slides aside by
+   the panel's measured width (--ldemo-panel-w, set by the island), so the
+   panel sits alongside the app, and the app stays fully interactive: the
+   panel's clear lightbox is click-through. */
+.proto-app{transition:margin-right 220ms ease}
+.proto-footer{transition:right 220ms ease}
+body.ldemo-notes-open .proto-app{margin-right:var(--ldemo-panel-w,21.5rem)}
+body.ldemo-notes-open .proto-footer{right:var(--ldemo-panel-w,21.5rem)}
+body.ldemo-notes-open .ldemo-dock{right:calc(var(--ldemo-panel-w,21.5rem) + var(--evr-spacing-sm))}
+/* The SidePanel's clear lightbox WRAPS the panel — let clicks pass through
+   the empty area to the app, but keep the panel itself fully interactive. */
+body.ldemo-notes-open #ldemo-notes-panel-overlay-light-box{pointer-events:none}
+body.ldemo-notes-open #ldemo-notes-panel{pointer-events:auto}
+/* The DS progress fill animates at 2.4s — far too slow to track step
+   changes; tighten it on the author-owned id. */
+#ldemo-progress [class*="__progress__"]{transition-duration:240ms}
+
+/* ============================================================
+   Beat affordances on reused V1 pages (V1 tokens, demo-only).
+   The roster row the script clicks through — tinted like the
+   reference walkthrough, name in Dayforce Blue with a chevron.
+   ============================================================ */
+.proto-app .agl-table tbody tr.ldemo-hero-row td{background:var(--primary-1)}
+.proto-app .agl-table tbody tr.ldemo-hero-row .agl-c-name{font-weight:700}
+
+/* Mobile — bigger touch targets, tighter insets; the panel is full-screen
+   on mobile (per the DS), so nothing is pushed. */
+@media (max-width:768px){
+  .ldemo-dock{right:var(--evr-spacing-2xs);gap:var(--evr-spacing-3xs)}
+  body.ldemo-notes-open .proto-app{margin-right:0}
+  body.ldemo-notes-open .proto-footer{right:auto}
+  body.ldemo-notes-open .ldemo-dock{right:var(--evr-spacing-2xs)}
+}
+
+/* ============================================================
+   Beats 3–11 — demo-only surfaces. Web-app pieces speak Flex Work
+   V1 tokens; the worker phone island speaks Everest tokens (the
+   repo rule: web = V1, mobile = Everest).
+   ============================================================ */
+/* Persona avatars — the cast's photos in the top bar */
+.proto-app .proto-avatar--photo{overflow:hidden;padding:0}
+.proto-app .proto-avatar--photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+
+/* Step 6 — the shift-invitation email the agency receives, on a
+   chrome-less stage. V1 email surface: Gilroy headings, Helvetica body,
+   white 24px card on the cool-gray canvas, pill primary CTA. */
+.proto-app .ldemo-email-stage{flex:1;display:flex;justify-content:center;align-items:flex-start;background:var(--grayscale-4);padding:44px 20px 72px}
+.proto-app .ldemo-email{width:100%;max-width:600px;display:flex;flex-direction:column;font-family:var(--font-body)}
+.proto-app .ldemo-email-logo{height:26px;align-self:center;margin:0 0 30px}
+.proto-app .ldemo-email-card{padding:36px 40px;display:flex;flex-direction:column;align-items:flex-start}
+.proto-app .ldemo-email-title{margin:0 0 10px;font-family:var(--font-display);font-weight:700;font-size:25px;color:var(--text-0)}
+.proto-app .ldemo-email-intro{margin:0 0 24px;font-size:14.5px;line-height:1.5;color:var(--text-1)}
+.proto-app .ldemo-email-details{align-self:stretch;border:1px solid var(--border-0);border-radius:var(--radius-md);padding:24px 28px;display:grid;grid-template-columns:132px 1fr;gap:18px 24px;align-items:start}
+.proto-app .ldemo-email-details-title{grid-column:1/-1;margin:0 0 4px;font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-0)}
+.proto-app .ldemo-email-row{display:contents}
+.proto-app .ldemo-email-k{font-size:14px;color:var(--text-1)}
+.proto-app .ldemo-email-v{font-size:14.5px;line-height:1.4;color:var(--text-0)}
+/* Staff tags — an Everest island (TagGroup + Tag) inside the V1 email
+   grid: one row, wrapping only when the column gets narrow. */
+.proto-app .ldemo-email-chips{display:block;min-width:0}
+.proto-app .ldemo-email-chips ul{margin:0}
+.proto-app .ldemo-email-btn{margin-top:28px}
+.proto-app .ldemo-email-foot{margin-top:26px;padding:0 4px;font-size:13.5px;line-height:1.5;color:var(--text-1);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.proto-app .ldemo-email-foot p{margin:0}
+.proto-app .ldemo-email-link{color:var(--info-0);text-decoration:underline}
+.proto-app .ldemo-email-link:hover{color:var(--primary-2)}
+.proto-app .ldemo-email-copy{color:var(--grayscale-1)}
+@media (max-width:560px){
+  .proto-app .ldemo-email-card{padding:26px 22px}
+  .proto-app .ldemo-email-details{grid-template-columns:1fr;gap:4px 0;padding:20px}
+  .proto-app .ldemo-email-row{display:block;margin-top:10px}
+  .proto-app .ldemo-email-k{display:block;margin-bottom:3px}
+}
+
+/* Step 7 — the agency's future job record: rendered by the baseline
+   agency-job-detail page, styled by styles-agency-job-detail.css. */
+
+/* Worker beats — no chrome at all (no top nav, no sidebar): a
+   full-screen centered phone stage */
+.proto-app .ldemo-body--stage{grid-template-columns:1fr}
+.proto-app .proto-main--stage{padding:0;display:flex;min-height:100vh}
+.proto-app .ldemo-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:28px;background:var(--grayscale-4)}
+.ldemo-phone{zoom:.74}
+@media (max-height:840px){.ldemo-phone{zoom:.62}}
+/* Mobile — the viewer is on a real phone: no emulated hardware, the worker
+   app fills the screen edge to edge (linear-mobile.jsx renders IOSDevice
+   fill; hardware insets collapse to app rhythm, safe-area respected). */
+@media (max-width:768px){
+  .proto-app .proto-main--stage{min-height:100dvh}
+  .proto-app .ldemo-stage{padding:0;align-items:stretch}
+  .ldemo-phone{zoom:1;flex:1 1 auto;min-width:0}
+  .ldwk-offer-scroll{padding-top:var(--evr-spacing-2xs)}
+  .ldwk-shifts-head{padding-top:var(--evr-spacing-md)}
+  .ldwk-done-scroll{padding-top:var(--evr-spacing-xl)}
+  .ldwk-paybar,.ldwk-foot{padding-bottom:max(var(--evr-spacing-sm),env(safe-area-inset-bottom))}
+  .ldwk-tabbar{padding-bottom:max(var(--evr-spacing-2xs),env(safe-area-inset-bottom))}
+  /* The dock rides above the phone's sticky pay / tab bars on phone beats. */
+  body:has(#ldemo-phone) .ldemo-dock{bottom:calc(148px + env(safe-area-inset-bottom))}
+}
+
+/* The worker app (steps 8–10) — Everest tokens + evr* type classes.
+   Raw px appears only for device geometry (status-bar / home-indicator
+   insets) and the illustrated map, per the WmRouteMap precedent. */
+.ldwk{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;background:var(--evr-surfaces-primary-default);font-family:var(--evr-font-family-body);color:var(--evr-content-primary-default)}
+.ldwk h1,.ldwk h2,.ldwk h3,.ldwk p{margin:0}
+.ldwk-dim{color:var(--evr-content-primary-lowemp)}
+/* shared · venue map */
+.ldwk-map{position:relative;overflow:hidden;height:216px;flex:none;width:100%;box-sizing:border-box;background:var(--evr-surfaces-secondary-default)}
+.ldwk-map--tall{height:330px;border-radius:var(--evr-radius-sm)}
+.ldwk-map-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ldwk-map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(30,31,34,.35));pointer-events:none}
+.ldwk-map-pill{position:absolute;top:var(--evr-spacing-sm);left:var(--evr-spacing-sm);background:var(--evr-surfaces-primary-inverse-default);color:var(--evr-content-primary-inverse);border-radius:var(--evr-radius-lg);padding:var(--evr-spacing-3xs) var(--evr-spacing-sm);font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-md);font-weight:var(--evr-demi-bold-weight)}
+.ldwk-map-cta{position:absolute;left:50%;top:50%;transform:translate(-50%,var(--evr-spacing-2xs));appearance:none;border:0;cursor:pointer;background:var(--evr-surfaces-primary-default);color:var(--evr-content-primary-highemp);border-radius:var(--evr-radius-lg);padding:var(--evr-spacing-2xs) var(--evr-spacing-md);font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-lg);font-weight:var(--evr-demi-bold-weight);box-shadow:var(--evr-depth-04)}
+/* step 8 · the shift offer */
+.ldwk-offer-scroll{flex:1;display:flex;flex-direction:column;gap:var(--evr-spacing-md);padding:66px var(--evr-spacing-sm) var(--evr-spacing-md)}
+.ldwk-topnav{display:flex;align-items:center;justify-content:space-between}
+.ldwk-offer-head{display:flex;flex-direction:column;gap:var(--evr-spacing-3xs);text-align:center;padding:0 var(--evr-spacing-sm)}
+.ldwk-times{display:flex;align-items:stretch;background:var(--evr-surfaces-secondary-default);border-radius:var(--evr-radius-sm);padding:var(--evr-spacing-md) var(--evr-spacing-sm)}
+.ldwk-times-col{flex:1;display:flex;flex-direction:column;gap:var(--evr-spacing-4xs)}
+.ldwk-times-col--end{text-align:right;align-items:flex-end}
+.ldwk-times-div{width:var(--evr-border-width-thin-px);background:var(--evr-borders-decorative-lowemp)}
+.ldwk-sect{display:flex;flex-direction:column;gap:var(--evr-spacing-xs);align-items:flex-start}
+.ldwk-sect-text.is-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ldwk-div{border:0;border-top:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);margin:0;width:100%}
+.ldwk-paybar{position:sticky;bottom:0;z-index:2;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--evr-spacing-sm);padding:var(--evr-spacing-sm) var(--evr-spacing-sm) 38px;background:var(--evr-surfaces-primary-default);border-top:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp)}
+.ldwk-pay{display:flex;flex-direction:column;gap:var(--evr-spacing-3xs);align-items:flex-start}
+.ldwk-pay-amt{font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-5xl);font-weight:var(--evr-bold-weight);color:var(--evr-content-primary-highemp);line-height:1.1;text-decoration:underline;text-underline-offset:25%}
+.ldwk-pay-rate{background:var(--evr-surfaces-tertiary-default);border-radius:var(--evr-radius-2xs);padding:var(--evr-spacing-4xs) var(--evr-spacing-2xs);font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-md);font-weight:var(--evr-demi-bold-weight);color:var(--evr-content-primary-highemp)}
+.ldwk-paybar-btn{flex:none;width:44%}
+/* steps 9–10 · the Shifts scaffold */
+.ldwk-shifts-head{padding:64px var(--evr-spacing-sm) 0;display:flex;flex-direction:column;gap:var(--evr-spacing-sm)}
+.ldwk-tabs{display:flex;gap:var(--evr-spacing-xl);border-bottom:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);margin:0 calc(-1 * var(--evr-spacing-sm));padding:0 var(--evr-spacing-sm)}
+.ldwk-tab{appearance:none;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--evr-spacing-4xs);padding:var(--evr-spacing-3xs) 0 var(--evr-spacing-2xs);margin-bottom:calc(-1 * var(--evr-border-width-thin-px));border-bottom:var(--evr-border-width-thick-px) solid transparent}
+.ldwk-tab-label{font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-md);font-weight:var(--evr-regular-weight);color:var(--evr-content-primary-default)}
+.ldwk-tab.is-on{border-bottom-color:var(--evr-content-primary-highemp)}
+.ldwk-tab.is-on .ldwk-tab-label{color:var(--evr-content-primary-highemp);font-weight:var(--evr-demi-bold-weight)}
+.ldwk-shifts-body{flex:1;display:flex;flex-direction:column;gap:var(--evr-spacing-sm);padding:var(--evr-spacing-md) var(--evr-spacing-sm)}
+.ldwk-card{border:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);border-radius:var(--evr-radius-md);overflow:hidden;box-shadow:var(--evr-depth-02);background:var(--evr-surfaces-primary-default)}
+.ldwk-card-body{display:flex;flex-direction:column;gap:var(--evr-spacing-3xs);padding:var(--evr-spacing-md) var(--evr-spacing-sm) var(--evr-spacing-sm)}
+.ldwk-slide{appearance:none;border:0;cursor:pointer;position:relative;display:flex;align-items:center;height:64px;border-radius:var(--evr-radius-lg);background:var(--evr-interactive-primary-default);padding:0 var(--evr-spacing-2xs);margin-top:var(--evr-spacing-sm)}
+.ldwk-slide:hover{background:var(--evr-interactive-primary-hovered)}
+.ldwk-slide:active{background:var(--evr-interactive-primary-pressed)}
+.ldwk-slide-knob{width:48px;height:48px;border-radius:var(--evr-radius-circle);background:var(--evr-surfaces-primary-default);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:var(--evr-depth-02)}
+.ldwk-slide-label{position:absolute;left:0;right:0;text-align:center;color:var(--evr-content-primary-inverse);font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-2xl);font-weight:var(--evr-demi-bold-weight)}
+.ldwk-note{text-align:center;margin-top:var(--evr-spacing-2xs)}
+.ldwk-actions{display:flex;gap:var(--evr-spacing-2xs);align-items:stretch}
+.ldwk-actions-main{flex:1}
+.ldwk-tabbar{position:sticky;bottom:0;z-index:2;margin-top:auto;display:flex;border-top:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);background:var(--evr-surfaces-primary-default);padding:var(--evr-spacing-2xs) var(--evr-spacing-sm) 30px}
+.ldwk-tabbar-item{flex:1;appearance:none;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--evr-spacing-4xs);padding:var(--evr-spacing-3xs) 0}
+.ldwk-tabbar-item.is-on .ldwk-tab-label{color:var(--evr-interactive-primary-default);font-weight:var(--evr-demi-bold-weight)}
+.ldwk-tabbar-item.is-on svg,.ldwk-tabbar-item.is-on svg path{fill:var(--evr-interactive-primary-default)}
+/* step 10 · working ring */
+.ldwk-ring{position:relative;display:flex;align-items:center;justify-content:center;padding:var(--evr-spacing-lg) 0 var(--evr-spacing-xs)}
+.ldwk-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--evr-spacing-4xs);padding-top:var(--evr-spacing-2xs)}
+.ldwk-ring-time{display:flex;align-items:center;gap:var(--evr-spacing-3xs);font-variant-numeric:tabular-nums}
+.ldwk-ring-dot{width:14px;height:14px;border-radius:var(--evr-radius-circle);border:var(--evr-border-width-thick-px) solid var(--evr-interactive-status-success-default);position:relative;flex:none;box-sizing:border-box}
+.ldwk-ring-dot::after{content:"";position:absolute;inset:2px;border-radius:var(--evr-radius-circle);background:var(--evr-interactive-status-success-default)}
+/* step 10 · the Great work summary */
+.ldwk-done-scroll{flex:1;display:flex;flex-direction:column;gap:var(--evr-spacing-sm);padding:76px var(--evr-spacing-sm) var(--evr-spacing-md)}
+.ldwk-done-title{text-align:center;margin-bottom:var(--evr-spacing-2xs)}
+.ldwk-earn{background:var(--evr-surfaces-secondary-default);border-radius:var(--evr-radius-sm);padding:var(--evr-spacing-sm);display:flex;flex-direction:column;gap:var(--evr-spacing-3xs)}
+.ldwk-earn-amt{display:flex;align-items:baseline;gap:var(--evr-spacing-2xs)}
+.ldwk-earn-num{font-family:var(--evr-font-family-heading);font-size:var(--evr-font-size-5xl);font-weight:var(--evr-bold-weight);color:var(--evr-content-primary-highemp);line-height:1.1}
+.ldwk-sechead{display:flex;align-items:center;justify-content:space-between;margin-top:var(--evr-spacing-2xs)}
+.ldwk-rows{border:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);border-radius:var(--evr-radius-sm);overflow:hidden}
+.ldwk-row{display:flex;justify-content:space-between;align-items:center;gap:var(--evr-spacing-sm);padding:var(--evr-spacing-sm)}
+.ldwk-row > span:last-child{white-space:nowrap}
+.ldwk-row + .ldwk-row{border-top:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp)}
+.ldwk-fb{border:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp);border-radius:var(--evr-radius-sm);padding:var(--evr-spacing-sm);display:flex;flex-direction:column;gap:var(--evr-spacing-xs)}
+.ldwk-stars{display:flex;justify-content:space-between}
+.ldwk-star{appearance:none;background:none;border:0;padding:var(--evr-spacing-4xs);cursor:pointer;display:flex}
+.ldwk-foot{position:sticky;bottom:0;z-index:2;margin-top:auto;padding:var(--evr-spacing-sm) var(--evr-spacing-sm) 38px;background:var(--evr-surfaces-primary-default);border-top:var(--evr-border-width-thin-px) solid var(--evr-borders-decorative-lowemp)}
+

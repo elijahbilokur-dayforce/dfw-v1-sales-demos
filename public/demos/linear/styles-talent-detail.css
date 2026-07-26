@@ -1,0 +1,341 @@
+/* =====================================================================
+   Flex Work V1 — Talent record detail (Workforce → Talent → record)
+   Builds on the company-record hero/accordion vocabulary
+   (styles-company.css + styles-agencies.css). Adds the gauge hero, the
+   colored clipboard counters, the Schedule week grid, the Background-
+   Checks selectors and the Warnings sub-tabs. Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Record hero ---------------------------------------------- */
+.tal-hero {
+  display: flex; align-items: center; gap: 40px;
+  flex-wrap: nowrap;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 32px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+/* NO-PHOTO avatar + status badge */
+.tal-hero-avatar {
+  position: relative;
+  width: 150px; height: 150px; border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--grayscale-4, #d2d5d9);
+  display: flex; align-items: center; justify-content: center;
+}
+.tal-hero-avatar-label {
+  font-family: var(--font-body); font-size: 15px; font-weight: 500;
+  color: #6b7178; letter-spacing: 0.3px;
+}
+.tal-status-badge {
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  white-space: nowrap;
+  background: #fff; color: var(--text-0);
+  font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  padding: 4px 10px; border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+
+/* identity block */
+.tal-hero-id { flex: 0 0 auto; min-width: 200px; }
+.tal-hero-name {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 30px; line-height: 1.12; letter-spacing: -0.4px;
+  color: var(--text-0); margin: 0 0 14px;
+}
+.tal-hero-line {
+  font-family: var(--font-body); font-size: 14px; color: var(--text-1);
+  margin-bottom: 5px; display: flex; align-items: center; gap: 6px;
+}
+.tal-hero-line .cmp-k { color: var(--text-1); }
+.tal-hero-line b { color: var(--text-0); font-weight: 700; }
+
+/* ---------- Gauges (half-donut) -------------------------------------- */
+.tal-hero-gauges { display: flex; align-items: flex-start; gap: 34px; flex: 0 0 auto; }
+.tal-gauge { display: flex; flex-direction: column; align-items: center; width: 132px; }
+.tal-gauge-svg { position: relative; width: 132px; height: 78px; }
+.tal-gauge-svg svg { width: 100%; height: 100%; display: block; }
+.tal-gauge-center {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  height: 64px;
+}
+.tal-gauge-num {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 22px; line-height: 1; color: var(--text-0);
+  font-variant-numeric: tabular-nums;
+}
+.tal-gauge-num--sm { font-size: 18px; }
+.tal-gauge-label {
+  margin-top: 8px; text-align: center;
+  font-family: var(--font-body); font-size: 14px; line-height: 1.25; color: var(--text-1);
+  max-width: 132px;
+}
+
+/* ---------- Colored Past / Active / Future clipboards ---------------- */
+.tal-hero-jobs { display: flex; align-items: flex-start; gap: 38px; flex: 0 0 auto; margin-left: auto; }
+.tal-job { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tal-job-ico { width: 50px; height: 58px; }
+.tal-job-ico .proto-fa { font-size: 50px; line-height: 1; }
+.tal-job-count {
+  position: absolute; left: 0; right: 0; top: 24px;
+  text-align: center;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 22px; line-height: 1; color: var(--text-0);
+  font-variant-numeric: tabular-nums;
+}
+.tal-job-label {
+  border: 0; background: transparent; cursor: pointer; padding: 0;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  white-space: nowrap; color: var(--info-0);
+}
+.tal-job-label:hover { text-decoration: underline; }
+.tal-job--past .tal-job-ico .proto-fa { color: #f9805a; }
+.tal-job--active .tal-job-ico .proto-fa { color: var(--teal-0); }
+.tal-job--future .tal-job-ico .proto-fa { color: var(--warning-0); }
+.tal-job--active .tal-job-label { color: var(--text-0); }
+
+/* ---------- Accordion header actions (Talent Details) ---------------- */
+.tal-acc-action { gap: 26px; }
+.tal-act {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 15px; line-height: 1; color: var(--text-0); padding: 6px 4px;
+}
+.tal-act:hover { color: #000; }
+.tal-act-ico { width: 18px; height: 18px; }
+.tal-act-ico .proto-fa { font-size: 18px; color: var(--success-0); }
+.tal-act-ico--blue .proto-fa { color: var(--success-0); }
+
+/* ---------- Career, Positions & Sectors ------------------------------ */
+.tal-sub-gap { margin-top: 30px; }
+.cmp-table th.tal-c-center, .cmp-table td.tal-c-center { text-align: center; }
+.tal-career tbody tr:nth-child(even) td,
+.tal-blocked tbody tr:nth-child(even) td { background: #f9f9f9; }
+.tal-add-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 22px 0 4px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 16px; color: var(--text-0);
+}
+.tal-add-link-ico { width: 24px; height: 24px; }
+.tal-add-link-ico .proto-fa { font-size: 24px; color: var(--success-0); }
+.tal-add-link:hover span { color: #000; }
+
+/* ---------- Leave ----------------------------------------------------- */
+.tal-leave { display: flex; flex-direction: column; gap: 30px; padding: 22px 0 8px; }
+.tal-leave-block .cmp-sub-title { margin: 0 0 14px; }
+.tal-leave-k { margin-bottom: 6px; }
+.tal-leave-v { font-family: var(--font-body); font-size: 16px; color: var(--text-0); }
+
+/* ---------- Background Checks selectors ------------------------------ */
+.tal-selects { display: flex; flex-wrap: wrap; gap: 24px; margin: 18px 0 4px; }
+.tal-select-field { display: flex; flex-direction: column; gap: 6px; min-width: 280px; flex: 0 1 360px; }
+.tal-select-label { font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--text-0); }
+.tal-select {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  height: 44px; padding: 0 14px; cursor: pointer;
+  background: #fff; border: 1px solid #dcdfe3; border-radius: 4px;
+  font-family: var(--font-body); font-size: 15px; color: var(--text-0);
+}
+.tal-select:hover { border-color: var(--primary-0); }
+.tal-select-chev .proto-fa { font-size: 13px; color: #908f8f; }
+
+/* ---------- Job Invites — unit avatar cell --------------------------- */
+.tal-job-cell { display: inline-flex; align-items: center; gap: 12px; }
+.tal-job-mono {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+  background: #7a2f47; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 9px; letter-spacing: 0.3px;
+}
+
+/* ---------- Accreditations row menu ---------------------------------- */
+.cmp-table td.tal-c-act { text-align: right; width: 48px; }
+.tal-row-menu {
+  border: 0; background: transparent; cursor: pointer; padding: 4px 8px;
+  color: #908f8f; border-radius: 4px;
+}
+.tal-row-menu:hover { color: var(--text-0); background: #f0f0f0; }
+.tal-row-menu .proto-fa { font-size: 16px; }
+
+/* ---------- Warnings & Suspensions sub-tabs -------------------------- */
+.tal-subtabs {
+  display: flex; gap: 36px; border-bottom: 1px solid #eeeeee; margin: 6px 0 2px;
+}
+.tal-subtab {
+  position: relative; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  color: #908f8f; padding: 12px 2px;
+}
+.tal-subtab.is-active { color: var(--text-0); }
+.tal-subtab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: var(--text-0); border-radius: 3px 3px 0 0;
+}
+
+/* ---------- Referrals empty note ------------------------------------- */
+.tal-empty-note {
+  text-align: center; padding: 30px 0 18px;
+  font-family: var(--font-body); font-size: 15px; color: var(--text-0);
+}
+
+/* =====================================================================
+   Schedule — week grid
+   ===================================================================== */
+.tal-cal { padding: 20px 0 6px; }
+.tal-cal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.tal-cal-nav { display: flex; gap: 0; border-radius: 4px; overflow: hidden; }
+.tal-cal-btn {
+  border: 0; background: #ececec; color: var(--text-0); cursor: pointer;
+  font-family: var(--font-body); font-size: 15px; padding: 10px 18px;
+  border-right: 1px solid #fff;
+}
+.tal-cal-btn:last-child { border-right: 0; }
+.tal-cal-btn:hover { background: #e0e0e0; }
+.tal-cal-range { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 22px; color: var(--text-0); }
+
+.tal-cal-grid { display: flex; align-items: stretch; border: 1px solid #ececec; border-radius: 4px; overflow: hidden; }
+.tal-cal-times { flex: 0 0 76px; border-right: 1px solid #ececec; }
+.tal-cal-corner { height: 44px; border-bottom: 1px solid #ececec; }
+.tal-cal-hour {
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  padding: 4px 10px 0 0; box-sizing: border-box;
+  font-family: var(--font-body); font-size: 13px; color: #6b6b6b;
+  border-bottom: 1px solid #f3f3f3;
+}
+.tal-cal-days { flex: 1 1 auto; min-width: 0; }
+.tal-cal-heads { display: grid; grid-template-columns: repeat(7, 1fr); }
+.tal-cal-dayhead {
+  height: 44px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 14px; color: var(--text-0);
+  border-bottom: 1px solid #ececec; border-left: 1px solid #f3f3f3;
+}
+.tal-cal-dayhead:first-child { border-left: 0; }
+.tal-cal-dayhead.is-today { background: #f1f2f4; }
+.tal-cal-body { display: grid; grid-template-columns: repeat(7, 1fr); }
+.tal-cal-col {
+  position: relative; border-left: 1px solid #f3f3f3;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 33px, #f3f3f3 33px, #f3f3f3 34px);
+}
+.tal-cal-col:first-child { border-left: 0; }
+.tal-cal-col.is-today { background-color: #fafbfc; }
+.tal-cal-event {
+  position: absolute; left: 3px; right: 3px;
+  box-sizing: border-box; padding: 5px 8px;
+  background: #eaf3fe; border: 1px solid #d4e6fd; border-radius: 8px;
+  font-family: var(--font-body); font-size: 12px; line-height: 1.2; color: var(--primary-0);
+  overflow: hidden;
+}
+
+/* ---------- Responsive ----------------------------------------------- */
+@media (max-width: 1080px) {
+  .tal-hero { gap: 30px; }
+  .tal-hero-gauges { gap: 24px; }
+}
+@media (max-width: 760px) {
+  .tal-acc-action { gap: 16px; }
+  .tal-act span { display: none; }
+}
+@media (max-width: 640px) {
+  .tal-hero {
+    flex-wrap: wrap; overflow: visible; align-items: flex-start;
+    gap: var(--space-4) var(--space-5); padding: 24px;
+  }
+  .tal-hero-avatar { width: 100px; height: 100px; }
+  .tal-hero-avatar-label { font-size: 12px; }
+  .tal-hero-name { font-size: 24px; }
+  .tal-hero-gauges { flex: 1 0 100%; order: 2; flex-wrap: wrap; gap: 20px; justify-content: flex-start; }
+  .tal-hero-jobs { flex: 1 0 100%; order: 3; margin-left: 0; gap: 32px; justify-content: flex-start; }
+  .cmp-fields { grid-template-columns: minmax(0, 1fr); }
+  .tal-select-field { min-width: 0; flex: 1 1 100%; }
+}
+
+/* ---------- Checklists (workerCompliance flag) ----------------------- */
+.tal-cl-table tbody tr.tal-cl-row { cursor: pointer; }
+.tal-cl-table tbody tr.tal-cl-row:hover { background: var(--grayscale-4); }
+.tal-cl-table tbody tr.tal-cl-row:focus-visible { outline: 2px solid var(--primary-0); outline-offset: -2px; }
+.tal-cl-name { font-family: var(--font-display); font-weight: var(--fw-semibold); color: var(--text-0); }
+.tal-cl-th-blank { width: 32px; }
+.tal-cl-go { width: 32px; text-align: right; color: var(--grayscale-2); }
+.tal-cl-go .proto-fa { font-size: 13px; }
+
+.tal-cl-status {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: 3px 12px; border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+}
+.tal-cl-status--notstarted { background: var(--grayscale-6); color: var(--grayscale-1); }
+.tal-cl-status--inprogress { background: var(--warning-bg); color: #9a7b14; }
+.tal-cl-status--completed { background: var(--success-bg); color: #0a8d57; }
+
+/* checklist detail (task list) */
+.tal-cl-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 20px;
+  font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 14px; color: var(--primary-0);
+}
+.tal-cl-back-ico { width: 14px; height: 14px; }
+.tal-cl-back-ico .proto-fa { font-size: 13px; }
+.tal-cl-back:hover { color: var(--primary-2); }
+
+.tal-cl-detail-head { margin-bottom: 18px; }
+.tal-cl-detail-titlewrap { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.tal-cl-detail-title { margin: 0; font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 20px; color: var(--text-0); }
+.tal-cl-detail-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.tal-cl-meta-item { display: flex; gap: 6px; font-family: var(--font-body); font-size: 13.5px; }
+.tal-cl-meta-k { font-weight: 700; color: var(--text-0); }
+.tal-cl-meta-v { color: var(--grayscale-1); }
+
+.tal-cl-tasks-head {
+  font-family: var(--font-body); font-size: 13px; color: var(--grayscale-1);
+  margin: 18px 0 10px;
+}
+.tal-cl-tasks-head b { font-weight: 700; color: var(--text-0); }
+.tal-cl-tasks { display: flex; flex-direction: column; gap: 12px; }
+.tal-cl-task {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px; border: 1px solid var(--border-0); border-radius: 16px; background: #fff;
+}
+.tal-cl-task.is-done { background: #fbfdff; }
+.tal-cl-task-main { flex: 1 1 auto; min-width: 0; }
+.tal-cl-task-title { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 16px; color: var(--text-0); }
+.tal-cl-task-sub { margin-top: 5px; font-family: var(--font-body); font-size: 14px; color: var(--grayscale-1); line-height: 1.5; }
+.tal-cl-task-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+}
+.tal-cl-task-chip--done { background: var(--success-bg); color: #0a8d57; }
+.tal-cl-task-chip--await { background: var(--grayscale-6); color: var(--grayscale-1); }
+.tal-cl-task-chip-ico { width: 12px; height: 12px; }
+.tal-cl-task-chip-ico .proto-fa { font-size: 12px; }
+
+@media (max-width: 640px) {
+  .tal-cl-task { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .tal-cl-detail-meta { flex-direction: column; gap: 6px; }
+}
+
+/* ---------- Contractor Invoices (Contractors feature flag) ------------ */
+.tal-ctr-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  flex-wrap: wrap; padding: 18px 20px; margin-bottom: 18px;
+  border: 1px solid #e7ecf5; background: #fafcff; border-radius: 12px;
+}
+.tal-ctr-summary:not(.is-consolidated) { background: #fffdf6; border-color: #f0e6c9; }
+.tal-ctr-sum-main { min-width: 240px; }
+.tal-ctr-sum-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 12px; border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-weight: 700; font-size: 12px;
+  background: var(--success-bg); color: #0a8d57; margin-bottom: 10px;
+}
+.tal-ctr-summary:not(.is-consolidated) .tal-ctr-sum-badge { background: var(--warning-bg); color: #9a7b14; }
+.tal-ctr-sum-line { font-family: var(--font-body); font-size: 13px; color: var(--text-0); margin-top: 3px; }
+.tal-ctr-sum-help { font-family: var(--font-body); font-size: 13px; color: var(--grayscale-1); line-height: 1.5; margin: 0; max-width: 380px; }
+.tal-ctr-sum-stats { display: flex; gap: 26px; flex-wrap: wrap; }
+.tal-ctr-stat { display: flex; flex-direction: column; }
+.tal-ctr-stat .v { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 18px; color: var(--text-0); }
+.tal-ctr-stat .l { font-family: var(--font-body); font-size: 11px; color: var(--grayscale-1); text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }

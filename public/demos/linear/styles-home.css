@@ -1,0 +1,114 @@
+/* =====================================================================
+   Flex Work V1 — Home (admin landing)  (IA version: V1)
+   ---------------------------------------------------------------------
+   The page reached by clicking the Dayforce Flex Work wordmark. A date
+   line + greeting, then a stack of collapsible section cards built on
+   the V1 Section vocabulary (white card, 60px header, Gilroy 20px title,
+   #eeeeee hairlines — 1:1 with Agencies › Active). Sections are collapsed
+   by default; expanding one reveals the shared V1 empty state
+   (.dsh-empty, defined in styles-dashboard.css). Scoped under .proto-app.
+   ===================================================================== */
+
+/* Clear the fixed footer (~48px) + 32px breathing room when scrolled. */
+.home-page { max-width: 1640px; padding-bottom: 96px; }
+
+/* date line */
+.home-date {
+  margin: 0 2px var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--grayscale-1);
+  letter-spacing: 0.2px;
+}
+
+/* greeting */
+.home-greeting {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--grayscale-0);
+}
+.home-welcome {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-0);
+}
+
+/* section stack */
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---- Collapsible section card (V1 Section, 1:1 with .agl-card) ------ */
+.home-sec {
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.home-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 30px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.home-sec-ico {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-sec-ico .proto-fa { font-size: 22px; color: #202020; }
+.home-sec-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  color: #1f1f1f;
+}
+.home-sec-chev {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  transition: transform .25s ease;
+}
+.home-sec-chev .proto-fa { font-size: 15px; color: #908f8f; }
+.home-sec.is-open .home-sec-chev { transform: rotate(180deg); }
+
+/* expandable body — max-height transition for a smooth open/close */
+.home-sec-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .28s ease;
+}
+.home-sec.is-open .home-sec-body { max-height: 420px; }
+.home-sec-body-inner {
+  border-top: 1px solid #eeeeee;
+  padding: 48px 30px 52px;
+}
+
+/* ---- Responsive ---------------------------------------------------- */
+@media (max-width: 768px) {
+  .home-sec-head { padding: 14px 16px; gap: 14px; }
+  .home-sec-body-inner { padding: 36px 16px 44px; }
+}

@@ -1,0 +1,174 @@
+/* =====================================================================
+   Flex Work V1 — Clients (Companies · Divisions · Units · Sub-Units)
+   ---------------------------------------------------------------------
+   Same design treatment as Agencies → Active (styles-agencies-list.css):
+   the Flex Work V1 Design System Section + Table vocabulary — white card
+   (1px #eeeeee, 8px radius, soft double shadow), a 60px section header
+   with icon + Gilroy title and a hairline divider, #f9f9f9 4px filter
+   pills, and a dense Helvetica data table (#908f8f headers, #f9f9f9 zebra,
+   #ebf8ff hover). Adds a primary Add pill, a search field and a per-row
+   open-in-new action on top. Scoped under .proto-app.
+   ===================================================================== */
+
+/* ============================ SECTION (card) ========================= */
+.proto-app .cli-section {
+  width: 100%;
+  margin-top: var(--space-3);
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+/* header — icon + title + Add action, 60px with a hairline divider */
+.proto-app .cli-section__header {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 60px;
+  padding: 14px 30px;
+  border-bottom: 1px solid #eeeeee;
+}
+.proto-app .cli-section__icon { width: 24px; height: 24px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+.proto-app .cli-section__icon .proto-fa { font-size: 22px; color: #202020; }
+.proto-app .cli-section__title {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.1px; color: #1f1f1f;
+}
+
+/* Add button — shares the canonical section-header pill (.cmp-add) */
+
+.proto-app .cli-section__body { padding: 0 0 4px; display: block; }
+
+/* ---------- Search field (production: plain icon, no boxed button) --- */
+.proto-app .cli-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 248px; max-width: calc(100% - 48px); height: 40px; box-sizing: border-box;
+  margin: 20px 30px 0;
+  padding: 8px 10px;
+  background: #F9F9F9; border: 1px solid #EEEEEE; border-radius: 4px;
+}
+.proto-app .cli-search-input {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  padding: 0;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--text-0);
+}
+.proto-app .cli-search-input::placeholder { color: #908f8f; }
+.proto-app .cli-search-btn {
+  flex: 0 0 auto; width: 24px; height: 24px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proto-app .cli-search-btn .proto-ico { width: 24px; height: 24px; }
+.proto-app .cli-search-btn .proto-fa { font-size: 24px; color: #737373; transition: color 120ms; }
+.proto-app .cli-search-btn:hover .proto-fa { color: var(--text-0); }
+
+/* ---------- Filter pills (same as .agl-pill) -------------------------- */
+.proto-app .cli-filters {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  padding: 16px 30px 4px;
+}
+.proto-app .cli-pill {
+  box-sizing: border-box; height: 30px; cursor: pointer;
+  border: 0; background: #EEEEEE; color: #202020;
+  font-family: var(--font-body); font-weight: 700; font-size: 12px; line-height: 1;
+  padding: 8px 10px; border-radius: 4px;
+  transition: color 150ms, background-color 150ms;
+}
+
+/* ============================ TABLE (fw-table component) ============== */
+.proto-app .cli-table-wrap { margin: 0 30px; padding: 12px 0 4px; overflow-x: auto; }
+.proto-app .cli-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+
+.proto-app .cli-table thead th {
+  text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f; background: #fff;
+  padding: 12px 16px; border-bottom: 1px solid #eeeeee; white-space: nowrap; user-select: none;
+}
+.proto-app .cli-table thead th:first-child { padding-left: 24px; }
+.proto-app .cli-table thead th:last-child { padding-right: 24px; }
+
+/* DS .fw-th label + .fw-sort glyph */
+.proto-app .cli-table th .fw-th { display: flex; align-items: center; gap: 10px; }
+.proto-app .cli-table th .fw-th-label { white-space: nowrap; }
+.proto-app .cli-table th .fw-sort { margin-left: auto; color: #bcbbbc; font-size: 14px; }
+.proto-app .cli-table th .fw-sort.is-on { color: var(--primary-0); }
+.proto-app .cli-table th.is-sortable { cursor: pointer; }
+.proto-app .cli-table th.is-sortable:hover { background: #f9f9f9; }
+
+.proto-app .cli-table tbody td {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #1f1f1f;
+  padding: 15px 16px; border-bottom: 1px solid #eeeeee; vertical-align: middle; white-space: nowrap;
+}
+.proto-app .cli-table tbody td:first-child { padding-left: 24px; }
+.proto-app .cli-table tbody td:last-child { padding-right: 24px; }
+.proto-app .cli-table tbody tr:last-child td { border-bottom: 0; }
+.proto-app .cli-table tbody tr:nth-child(even) td { background: #f9f9f9; }
+.proto-app .cli-table tbody tr:hover td { background: #f2f2f2; }
+
+/* action column (open in new) */
+.proto-app .cli-table th.cli-c-act { width: 48px; }
+.proto-app .cli-table td.cli-c-act { text-align: right; }
+.proto-app .cli-open {
+  border: 0; background: transparent; cursor: pointer;
+  width: 30px; height: 30px; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #1f1f1f; transition: background-color 120ms, color 120ms;
+}
+.proto-app .cli-open:hover { background: var(--primary-1); color: var(--primary-0); }
+.proto-app .cli-open .proto-fa { font-size: 15px; }
+
+/* clickable company rows — open the company record detail */
+.proto-app .cli-row--link { cursor: pointer; }
+.proto-app .cli-row--link:hover .cli-open { background: var(--primary-1); color: var(--primary-0); }
+
+/* ============================ FOOTER (pagination) ==================== */
+/* DS fw-table__footer — records summary · centered pager · page-size.
+   Uses Dayforce Blue for the active page to match the app's sort glyphs. */
+.proto-app .cli-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px 20px;
+  padding: 14px 30px; margin-top: 4px;
+  background: #fff; border-top: 1px solid #eeeeee;
+}
+.proto-app .fw-table__records {
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f; white-space: nowrap;
+}
+.proto-app .fw-pagination { display: flex; align-items: center; gap: 6px; margin: 0 auto; }
+.proto-app .fw-pg-icon {
+  width: 28px; height: 28px; border-radius: 4px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; color: #908f8f;
+  transition: background-color 120ms, color 120ms;
+}
+.proto-app .fw-pg-icon .proto-fa { font-size: 14px; }
+.proto-app .fw-pg-icon:hover { background: var(--primary-1); color: var(--primary-0); }
+.proto-app .fw-pg-icon.disabled { color: #dcdcdc; cursor: default; pointer-events: none; }
+.proto-app .fw-pg {
+  min-width: 28px; height: 28px; padding: 0 6px; border-radius: 4px; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 14px; color: var(--primary-0);
+  transition: background-color 120ms, color 120ms;
+}
+.proto-app .fw-pg:hover { background: var(--primary-1); }
+.proto-app .fw-pg.active { background: var(--primary-0); color: #fff; }
+.proto-app .fw-pg-dots { color: #bcbbbc; font-size: 13px; padding: 0 2px; display: inline-flex; align-items: center; }
+.proto-app .fw-table__show { display: flex; align-items: center; gap: 10px; white-space: nowrap; margin-left: auto; }
+.proto-app .fw-table__show span { font-family: var(--font-body); font-size: 14px; color: #202020; }
+.proto-app .fw-select {
+  height: 36px; min-width: 64px; padding: 0 10px; cursor: pointer;
+  border: 1px solid var(--grayscale-3, #dcdcdc); border-radius: 4px; background: #fff;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: var(--font-body); font-size: 14px; color: #202020;
+  transition: border-color 120ms;
+}
+.proto-app .fw-select:hover { border-color: var(--primary-0); }
+.proto-app .fw-select .proto-fa { color: #908f8f; font-size: 12px; }
+
+@media (max-width: 768px) {
+  .proto-app .cli-section__header { padding: 14px 16px; }
+  .proto-app .cli-search { margin-left: 16px; margin-right: 16px; }
+  .proto-app .cli-filters { padding-left: 16px; padding-right: 16px; }
+  .proto-app .cli-table-wrap { margin-left: 16px; margin-right: 16px; }
+  .proto-app .cli-table thead th:first-child, .proto-app .cli-table tbody td:first-child { padding-left: 16px; }
+  .proto-app .cli-table thead th:last-child, .proto-app .cli-table tbody td:last-child { padding-right: 16px; }
+}

@@ -1,0 +1,228 @@
+/* =====================================================================
+   FLEX WORK V1 · styles-agency-contract  (IA version: V1)
+   ---------------------------------------------------------------------
+   Agencies → Update Agency Contract (2-step flow). Composes the shared
+   .agl-card section shell (styles-agencies-list.css), .proto-btn pills
+   (styles-prototype.css), .proto-select (styles-pricing.css) and the
+   .ff-switch toggle (styles-feature-flags.css); everything ctr-* here.
+   Tokens from vendor/v1-tokens.css only.
+   ===================================================================== */
+
+.proto-app .ctr-card { margin-top: var(--space-3); }
+.proto-app .ctr-body { padding: 24px 30px 40px; }
+
+/* ---------- info banner ------------------------------------------------ */
+.proto-app .ctr-banner {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--info-0); color: #fff;
+  border-radius: 6px;
+  padding: 15px 20px;
+  margin: 8px 0 28px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 500; line-height: 1.4;
+}
+.proto-app .ctr-banner .proto-fa { font-size: 18px; color: #fff; }
+
+/* ---------- headings / helper copy ------------------------------------- */
+.proto-app .ctr-lead,
+.proto-app .ctr-h {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 18px; line-height: 24px; letter-spacing: -0.1px;
+  color: #1f1f1f; margin: 0 0 24px;
+}
+.proto-app .ctr-h { margin: 32px 0 12px; }
+.proto-app .ctr-h:first-child { margin-top: 4px; }
+.proto-app .ctr-p {
+  font-family: var(--font-body); font-size: 14px; line-height: 20px;
+  color: var(--text-1); margin: 0 0 8px;
+}
+
+/* ---------- field stack (step 1) ---------------------------------------- */
+.proto-app .ctr-fields { display: flex; flex-direction: column; gap: 26px; max-width: 760px; }
+.proto-app .ctr-label {
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  color: var(--grayscale-1); margin-bottom: 8px;
+}
+.proto-app .ctr-req { color: var(--grayscale-2); margin-right: 1px; }
+
+/* V1 input — 40px, 4px radius, 1px gray border, 13px Helvetica 500 */
+.proto-app .ctr-input {
+  box-sizing: border-box; width: 100%; height: 40px;
+  border: 1px solid var(--grayscale-3); border-radius: 4px;
+  background: #fff; padding: 0 14px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--text-0);
+  transition: border-color 150ms, background-color 150ms;
+}
+.proto-app .ctr-input::placeholder { color: var(--grayscale-2); }
+.proto-app .ctr-input:hover:not(:disabled),
+.proto-app .ctr-input:focus { border-color: var(--primary-3); outline: none; }
+.proto-app .ctr-input:disabled {
+  background: var(--grayscale-4); color: var(--grayscale-1); cursor: not-allowed;
+}
+
+/* date field with trailing calendar glyph */
+.proto-app .ctr-datewrap { position: relative; max-width: 760px; }
+.proto-app .ctr-date { padding-right: 44px; }
+.proto-app .ctr-date-ico {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  pointer-events: none;
+}
+.proto-app .ctr-date-ico .proto-fa { font-size: 15px; color: var(--grayscale-2); }
+
+/* checkbox — blue fill + white FA check when checked */
+.proto-app .ctr-check {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 14px; cursor: pointer; user-select: none;
+}
+.proto-app .ctr-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.proto-app .ctr-check-box {
+  box-sizing: border-box; width: 20px; height: 20px; flex: 0 0 auto;
+  border: 1px solid var(--grayscale-3); border-radius: 4px; background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color 150ms, border-color 150ms;
+}
+.proto-app .ctr-check-box::after {
+  content: "\f00c"; font-family: "Font Awesome 5 Free"; font-weight: 900;
+  font-size: 11px; color: #fff; opacity: 0; transform: scale(0.6);
+  transition: opacity 120ms, transform 120ms;
+}
+.proto-app .ctr-check input:checked + .ctr-check-box {
+  background: var(--primary-0); border-color: var(--primary-0);
+}
+.proto-app .ctr-check input:checked + .ctr-check-box::after { opacity: 1; transform: scale(1); }
+.proto-app .ctr-check input:focus-visible + .ctr-check-box {
+  box-shadow: 0 0 0 3px rgba(48, 103, 219, 0.25);
+}
+.proto-app .ctr-check-label {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--text-0);
+}
+
+/* ---------- tag box (states / districts) -------------------------------- */
+.proto-app .ctr-tagbox {
+  box-sizing: border-box; min-height: 48px; width: 100%;
+  border: 1px solid var(--grayscale-3); border-radius: 4px; background: #fff;
+  padding: 7px 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  cursor: pointer; transition: border-color 150ms;
+}
+.proto-app .ctr-tagbox:hover, .proto-app .ctr-tagbox:focus { border-color: var(--primary-3); outline: none; }
+.proto-app .ctr-tagbox.is-locked { background: var(--grayscale-4); cursor: default; }
+.proto-app .ctr-tagbox.is-locked:hover { border-color: var(--grayscale-3); }
+.proto-app .ctr-tagbox-ph {
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--grayscale-2);
+  padding-left: 4px;
+}
+.proto-app .ctr-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--grayscale-0); color: #fff;
+  border-radius: 6px; padding: 7px 12px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 700; line-height: 1;
+}
+.proto-app .ctr-tag-x {
+  border: 0; padding: 0; margin: 0; cursor: pointer;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; display: inline-flex; align-items: center; justify-content: center;
+  transition: opacity 150ms;
+}
+.proto-app .ctr-tag-x:hover { opacity: 0.8; }
+.proto-app .ctr-tag-x .proto-fa { font-size: 9px; color: var(--grayscale-0); }
+
+/* ---------- dropdown (districts / positions multi-select) --------------- */
+.proto-app .ctr-dd-wrap { position: relative; }
+.proto-app .ctr-dd {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 40;
+  min-width: 260px; max-height: 260px; overflow: auto;
+  background: #fff; border: 1px solid var(--grayscale-6); border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+}
+.proto-app .ctr-dd-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  border: 0; background: transparent; cursor: pointer; text-align: left;
+  border-radius: 4px; padding: 9px 10px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--text-0);
+}
+.proto-app .ctr-dd-row:hover { background: var(--grayscale-4); }
+.proto-app .ctr-dd-check {
+  box-sizing: border-box; width: 18px; height: 18px; flex: 0 0 auto;
+  border: 1px solid var(--grayscale-3); border-radius: 4px; background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proto-app .ctr-dd-check .proto-fa { font-size: 9px; color: #fff; }
+.proto-app .ctr-dd-row.is-on .ctr-dd-check { background: var(--primary-0); border-color: var(--primary-0); }
+
+/* ---------- step 2 · bulk markup grid ------------------------------------ */
+.proto-app .ctr-bulk {
+  display: grid; grid-template-columns: minmax(180px, 440px) minmax(180px, 440px);
+  column-gap: 40px; row-gap: 14px;
+  margin: 20px 0 8px;
+}
+.proto-app .ctr-bulk .ctr-label { margin-bottom: 0; }
+.proto-app .ctr-bulk-name {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--text-0);
+  align-self: center; padding: 10px 0 12px;
+  border-bottom: 1px solid var(--grayscale-6);
+}
+
+/* ---------- step 2 · summary controls ------------------------------------ */
+.proto-app .ctr-sum-controls { display: flex; gap: 28px; flex-wrap: wrap; margin: 20px 0 4px; }
+.proto-app .ctr-sum-field .proto-select select { min-width: 220px; }
+.proto-app .ctr-msel {
+  box-sizing: border-box; min-width: 260px; max-width: 380px; height: 41px;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; border: 1px solid #d3d2d2; border-radius: 21.5px;
+  padding: 0 16px 0 18px; cursor: pointer;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-0);
+}
+.proto-app .ctr-msel-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proto-app .ctr-msel-ph { color: var(--grayscale-2); font-weight: 500; }
+.proto-app .ctr-msel-chev .proto-fa { font-size: 11px; color: var(--grayscale-1); }
+
+/* ---------- step 2 · position cards -------------------------------------- */
+.proto-app .ctr-cards { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+.proto-app .ctr-pos {
+  border: 1px solid #eeeeee; border-radius: var(--radius-md); overflow: hidden;
+}
+.proto-app .ctr-pos-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: var(--grayscale-4);
+  padding: 14px 24px; min-height: 52px; box-sizing: border-box;
+}
+.proto-app .ctr-pos-name {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 18px; line-height: 24px; letter-spacing: -0.1px; color: #1f1f1f; margin: 0;
+  transition: opacity 200ms;
+}
+.proto-app .ctr-pos-body { padding: 20px 24px 28px; transition: opacity 200ms; }
+.proto-app .ctr-pos.is-off .ctr-pos-name,
+.proto-app .ctr-pos.is-off .ctr-pos-body { opacity: 0.35; }
+.proto-app .ctr-pos-markup { max-width: 300px; margin-bottom: 26px; }
+
+.proto-app .ctr-rates {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+.proto-app .ctr-rate .ctr-label { min-height: 34px; }
+.proto-app .ctr-bill {
+  box-sizing: border-box; height: 40px; display: flex; align-items: center;
+  padding: 0 2px; border-bottom: 1px solid var(--grayscale-6);
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--text-1);
+}
+
+/* ---------- footer actions ------------------------------------------------ */
+.proto-app .ctr-actions {
+  display: flex; justify-content: flex-end; gap: 16px;
+  margin: 24px 0 8px;
+}
+
+/* ---------- responsive ----------------------------------------------------- */
+@media (max-width: 1280px) {
+  .proto-app .ctr-rates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proto-app .ctr-rate .ctr-label { min-height: 0; }
+}
+@media (max-width: 768px) {
+  .proto-app .ctr-body { padding: 20px 16px 28px; }
+  .proto-app .ctr-bulk { grid-template-columns: 1fr; row-gap: 6px; }
+  .proto-app .ctr-bulk .ctr-label:nth-child(2) { display: none; }
+  .proto-app .ctr-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proto-app .ctr-actions { flex-wrap: wrap; }
+}

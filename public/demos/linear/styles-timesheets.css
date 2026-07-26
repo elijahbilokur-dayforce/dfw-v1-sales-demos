@@ -1,0 +1,205 @@
+/* =====================================================================
+   Flex Work V1 — Timesheets  (IA version: V1)
+   ---------------------------------------------------------------------
+   Two collapsible DS Section cards — "Open Timesheets" and "Past
+   Timesheets" — built on the SAME Section + Table vocabulary as the
+   verified Agencies → Active page (white card, Gilroy 20px section
+   title, Helvetica 14px data rows, #908f8f headers, #f9f9f9 zebra,
+   #eeeeee hairlines, #ebf8ff hover). Scoped under .proto-app.
+   ===================================================================== */
+
+.ts-page { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* ---------- Section (card) — matches .agl-card ---------------------- */
+.ts-section {
+  position: relative;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+/* Header — calendar-check icon + Gilroy title + collapse chevron. The
+   whole row is the toggle button. Matches .agl-head (60px, 14px 24px). */
+.ts-section__header {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 30px;
+  border: 0; background: transparent; cursor: pointer; text-align: left;
+  border-bottom: 1px solid #eeeeee;
+}
+.ts-section.is-collapsed .ts-section__header { border-bottom: 0; }
+.ts-section__icon {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ts-section__icon .proto-fa { font-size: 22px; color: #202020; }
+.ts-section__title {
+  flex: 1 1 auto; min-width: 0; margin: 0;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.1px; color: #1f1f1f;
+}
+.ts-section__chev {
+  flex: 0 0 auto; width: 20px; height: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #202020;
+}
+.ts-section__chev .proto-fa { font-size: 16px; }
+.ts-section__header:hover .ts-section__chev { color: var(--primary-0); }
+
+/* Body — hidden when collapsed. */
+.ts-section__body { display: block; }
+.ts-section.is-collapsed .ts-section__body { display: none; }
+
+/* ---------- Table (V1 fw-table) — matches .agl-table ---------------- */
+.ts-table-wrap { margin: 0 30px; padding: 12px 0 4px; overflow-x: auto; }
+.ts-table { width: 100%; border-collapse: collapse; }
+
+.ts-table thead th {
+  text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eeeeee;
+  white-space: nowrap; user-select: none;
+}
+.ts-table thead th:first-child { padding-left: 24px; }
+.ts-table thead th:last-child { padding-right: 24px; }
+.ts-table th .fw-th { display: flex; align-items: center; gap: 10px; }
+.ts-table th .fw-th-label { white-space: nowrap; }
+.ts-table th .fw-sort { margin-left: auto; color: #bcbbbc; font-size: 14px; }
+.ts-table th.is-sortable { cursor: pointer; }
+.ts-table th.is-sortable:hover .fw-sort { color: var(--primary-0); }
+
+/* Column sizing */
+.ts-c-check   { width: 56px; }
+.ts-c-marker  { width: 44px; }
+.ts-c-unit    { min-width: 300px; }
+.ts-c-talent  { min-width: 130px; }
+.ts-c-date    { min-width: 170px; }
+.ts-c-hours   { min-width: 190px; }
+.ts-c-num     { min-width: 150px; }
+.ts-c-bill    { min-width: 90px; }
+.ts-c-by      { min-width: 130px; }
+.ts-c-menu    { width: 56px; }
+.ts-c-status  { min-width: 120px; }
+.ts-c-rdate   { min-width: 150px; }
+.ts-c-rby     { min-width: 160px; }
+
+.ts-table tbody td {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #1f1f1f;
+  padding: 15px 16px;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle; white-space: nowrap;
+}
+.ts-table tbody td:first-child { padding-left: 24px; }
+.ts-table tbody td:last-child { padding-right: 24px; }
+.ts-table tbody tr:last-child td { border-bottom: 0; }
+.ts-table tbody tr.ts-row { cursor: pointer; transition: background-color 120ms; }
+.ts-table--zebra tbody tr.ts-row:nth-child(even) td { background: #f9f9f9; }
+.ts-table tbody tr.ts-row:hover td,
+.ts-table tbody tr.ts-row.is-menu-open td { background: #f2f2f2; }
+.ts-cell-unit { display: inline-flex; align-items: center; }
+.ts-cell-group { display: inline-flex; align-items: center; }
+
+/* Expand (+) marker — matches .jobs-expand */
+.ts-expand {
+  width: 22px; height: 22px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #a1a1a1; border-radius: 4px;
+}
+.ts-expand:hover { background: #eaeaea; color: #686868; }
+.ts-expand .proto-fa { font-size: 15px; }
+
+/* Checkboxes — rounded square, DS hairline border. */
+.ts-check { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.ts-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ts-check__box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 1.5px solid #d7d7d7; background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color 120ms, background-color 120ms;
+}
+.ts-check__box::after {
+  content: ""; width: 9px; height: 5px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px); opacity: 0;
+}
+.ts-check:hover .ts-check__box { border-color: #b0b0b0; }
+.ts-check input:checked + .ts-check__box { background: var(--primary-0); border-color: var(--primary-0); }
+.ts-check input:checked + .ts-check__box::after { opacity: 1; }
+
+/* Status */
+.ts-status { font-family: var(--font-body); color: #1f1f1f; }
+
+/* ---------- Record actions (•••) + popover menu ---------------------- */
+.ts-menu-btn {
+  width: 30px; height: 30px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #8f8f8f; border-radius: 4px;
+}
+.ts-menu-btn:hover { color: #555555; }
+.ts-menu-btn .proto-fa { font-size: 16px; }
+
+/* Popover — white card, hairline border, soft pop shadow, caret notch
+   pointing at the ••• button. Anchored inside the .ts-section card. */
+.ts-menu {
+  position: absolute; z-index: 60;
+  min-width: 148px;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+}
+.ts-menu::before {
+  content: ""; position: absolute; top: -6px; right: 18px;
+  width: 10px; height: 10px; background: #fff;
+  border-left: 1px solid #ececec; border-top: 1px solid #ececec;
+  transform: rotate(45deg);
+}
+.ts-menu.is-up::before {
+  top: auto; bottom: -6px;
+  border-left: 0; border-top: 0;
+  border-right: 1px solid #ececec; border-bottom: 1px solid #ececec;
+}
+.ts-menu__item {
+  display: block; width: 100%; text-align: left;
+  border: 0; background: transparent; cursor: pointer;
+  padding: 10px 22px;
+  font-family: var(--font-body); font-size: 15px; letter-spacing: 0.24px; line-height: 1.3;
+  color: #5699ee; white-space: nowrap;
+}
+.ts-menu__item:hover { background: #f4f8fd; color: #3067db; }
+
+/* ---------- Pager footer (DS fw-table__footer) ---------------------- */
+.ts-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px 20px;
+  padding: 14px 30px;
+  background: #fff; border-top: 1px solid #eeeeee;
+}
+.ts-foot .fw-table__records {
+  font-family: var(--font-body); font-size: 14px; color: #737373; letter-spacing: 0.24px;
+}
+.ts-foot .fw-table__show {
+  display: flex; align-items: center; gap: 10px; margin-left: auto;
+  font-family: var(--font-body); font-size: 14px; color: #343434;
+}
+.ts-select {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 7px 11px; border: 1px solid #e6e6e6; border-radius: 5px;
+  background: #fff; cursor: pointer; color: #343434; line-height: 1;
+}
+.ts-select .proto-fa { font-size: 11px; color: #919191; }
+.ts-select:hover { border-color: #c6c6c6; }
+
+@media (max-width: 768px) {
+  .ts-section__header { padding: 14px 16px; }
+  .ts-table thead th:first-child, .ts-table tbody td:first-child { padding-left: 16px; }
+  .ts-table thead th:last-child, .ts-table tbody td:last-child { padding-right: 16px; }
+  .ts-foot { padding-left: 16px; padding-right: 16px; }
+  .ts-table-wrap { margin-left: 16px; margin-right: 16px; }
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<!--
+  ─────────────────────────────────────────────────────────────────────
+  FLEX WORK V1 · linear demo  (IA version: V1)
+  ─────────────────────────────────────────────────────────────────────
+  The on-rails walkthrough build of the Flex Work V1 app. Same shell,
+  same chrome, same page modules as the baseline index.html — the only
+  difference is the root: linear-demo.js replaces app.js and routes a
+  scripted STEPS list instead of free navigation.
+
+  Step 1 is the Admin Dashboards page, rendered by the very same
+  pages/dashboard.js the baseline uses, so it is identical to index.
+  Every sidebar page link is unlinked (inert toast), and global search is
+  out; group expand / collapse and the collapse rail still work. Region
+  and org switching are live, exactly as in index — both regenerate the
+  dataset and reload onto the same demo step.
+
+  Load order matches index: core → data → chrome → rate-engine →
+  pages/*.js → linear-demo.js (boots last).
+  ─────────────────────────────────────────────────────────────────────
+-->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dayforce Flex Work · Linear Demo</title>
+  <link rel="stylesheet" href="vendor/v1-tokens.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="styles-prototype.css" />
+  <link rel="stylesheet" href="styles-agencies.css" />
+  <link rel="stylesheet" href="styles-agencies-list.css" />
+  <link rel="stylesheet" href="styles-agencies-deactivated.css" />
+  <link rel="stylesheet" href="styles-agencies-invoices.css" />
+  <link rel="stylesheet" href="styles-agencies-invite.css" />
+  <link rel="stylesheet" href="styles-agency-contract.css" />
+  <link rel="stylesheet" href="styles-pricing.css" />
+  <link rel="stylesheet" href="styles-feature-flags.css" />
+  <link rel="stylesheet" href="styles-dashboard.css" />
+  <link rel="stylesheet" href="styles-manager.css" />
+  <link rel="stylesheet" href="styles-book-now.css" />
+  <link rel="stylesheet" href="styles-home.css" />
+  <link rel="stylesheet" href="styles-leads.css" />
+  <link rel="stylesheet" href="styles-jobs.css" />
+  <link rel="stylesheet" href="styles-job-detail.css" />
+  <link rel="stylesheet" href="styles-timesheets.css" />
+  <link rel="stylesheet" href="styles-workforce.css" />
+  <link rel="stylesheet" href="styles-agency-workforce.css" />
+  <link rel="stylesheet" href="styles-talent-detail.css" />
+  <link rel="stylesheet" href="styles-applicant-detail.css" />
+  <link rel="stylesheet" href="styles-clients.css" />
+  <link rel="stylesheet" href="styles-agency-clients.css" />
+  <link rel="stylesheet" href="styles-agency-jobs.css" />
+  <link rel="stylesheet" href="styles-agency-exports.css" />
+  <link rel="stylesheet" href="styles-agency-job-detail.css" />
+  <link rel="stylesheet" href="styles-company.css" />
+  <link rel="stylesheet" href="styles-search.css" />
+  <link rel="stylesheet" href="styles-table-truncate.css" />
+  <link rel="stylesheet" href="styles-filters.css" />
+  <!-- Everest (org default DS) — powers the presenter chrome only: the
+       step controls and the notes panel. Class-scoped: no global resets,
+       so the V1 shell is untouched. -->
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/tokens/theme-globals.css" />
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/tokens/theme-tokens-dark.css" />
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/tokens/theme-tokens-light.css" />
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/fonts/fonts.css" />
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/_ds_bundle.css" />
+  <link rel="stylesheet" href="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/styles.css" />
+  <link rel="stylesheet" href="styles-linear-demo.css" />
+</head>
+<body>
+  <div id="app" class="proto-app"></div>
+  <div class="proto-toast-wrap" id="toasts" aria-live="polite"></div>
+  <!-- Everest presenter island mounts here — outside #app so V1 re-renders
+       never touch the controls or the notes panel. -->
+  <div id="linear-presenter"></div>
+
+  <!-- V1 core — shared namespace, helpers, nav models, page registry. -->
+  <script src="core.js"></script>
+  <!-- Multi-org data layer. -->
+  <script src="data/industries.js"></script>
+  <script src="data/countries.js"></script>
+  <script src="data/generate.js"></script>
+  <script src="data/store.js"></script>
+  <script src="data/bookings.js"></script>
+  <!-- Everest icon map — inline SVGs for the Settings sub-nav. -->
+  <script src="everest-icons.js"></script>
+  <!-- V1 chrome — top bar, sidebars, search. -->
+  <script src="chrome.js"></script>
+  <!-- No search.js — global search is not part of the linear demo; the
+       sidebar pill stays for parity and answers with a toast. -->
+  <!-- Shared data + math layer (loads before its consumers). -->
+  <script src="pages/rate-engine.js"></script>
+  <!-- The demo script — the ordered beat list the router and the
+       presenter notes both read. -->
+  <script src="linear-steps.js"></script>
+  <!-- Page modules — register on window.V1.pages, ready for demo steps. -->
+  <script src="pages/home.js"></script>
+  <script src="pages/dashboard-insights.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/manager-dashboard.js"></script>
+  <script src="pages/my-staffing.js"></script>
+  <script src="pages/my-team.js"></script>
+  <script src="pages/managers.js"></script>
+  <script src="pages/manager-accreditations.js"></script>
+  <script src="pages/manager-payment.js"></script>
+  <script src="pages/manager-feedback.js"></script>
+  <script src="pages/manager-refer.js"></script>
+  <script src="pages/book-now-assignment.js"></script>
+  <script src="pages/book-now.js"></script>
+  <script src="pages/book-now-checkout.js"></script>
+  <script src="pages/leads.js"></script>
+  <script src="pages/jobs.js"></script>
+  <script src="pages/job-detail.js"></script>
+  <script src="pages/timesheets.js"></script>
+  <script src="pages/applicants.js"></script>
+  <script src="pages/applicant-detail.js"></script>
+  <script src="pages/talent.js"></script>
+  <script src="pages/talent-detail.js"></script>
+  <script src="pages/denied.js"></script>
+  <script src="pages/terminated.js"></script>
+  <script src="pages/clients.js"></script>
+  <script src="pages/agency-clients.js"></script>
+  <script src="pages/agency-jobs.js"></script>
+  <script src="pages/agency-exports.js"></script>
+  <script src="pages/agency-workforce.js"></script>
+  <script src="pages/agency-job-detail.js"></script>
+  <script src="pages/agency-settings.js"></script>
+  <script src="pages/company.js"></script>
+  <script src="pages/client-records.js"></script>
+  <script src="pages/agencies-list.js"></script>
+  <script src="pages/agencies-deactivated.js"></script>
+  <script src="pages/agencies-invoices.js"></script>
+  <script src="pages/agencies-invite.js"></script>
+  <script src="pages/agencies.js"></script>
+  <script src="pages/agency-contract.js"></script>
+  <script src="pages/pricing.js"></script>
+  <script src="pages/feature-flags.js"></script>
+  <script src="pages/settings.js"></script>
+  <!-- Demo-only pages + the shared booking plan (V1.linearDemo): the
+       rate-card beat helpers, the req-live confirmation, the agency
+       requisition view and the worker phone stage stubs. -->
+  <script src="pages/linear-extras.js"></script>
+  <!-- Global table enhancement + filter popovers. -->
+  <script src="table-truncate.js"></script>
+  <script src="filters.js"></script>
+  <!-- Root — owns state, the STEPS router, wiring; boots last. -->
+  <script src="linear-demo.js"></script>
+  <!-- Presenter chrome — the one React island: Everest step controls and
+       notes panel. React + Babel power ONLY this island; the demo shell
+       stays vanilla JS. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="_ds/everest-design-system-v2-4b59b2a8-89f4-453b-90f3-1f2c8e7b50eb/_ds_bundle.js"></script>
+  <!-- The emulated iPhone frame + the worker beats (offer / booked /
+       clock in-out) — the demo's second React island. Mobile surfaces
+       compose from Everest; the V1 shell stays vanilla JS. -->
+  <script type="text/babel" data-presets="react" src="ios-frame.jsx"></script>
+  <script type="text/babel" data-presets="react" src="linear-mobile.jsx"></script>
+  <script type="text/babel" data-presets="react" src="linear-notes.jsx"></script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#app [aria-label="Dayforce Flex Work"] >:is(img,video) { height: 24px !important }
+</style>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<!--
+  ─────────────────────────────────────────────────────────────────────
+  FLEX WORK V1 · app shell  (IA version: V1)  ·  BASELINE
+  ─────────────────────────────────────────────────────────────────────
+  The single-page entry point for the Flex Work V1 app — the baseline
+  index for this repo. Every state, page and role runs from this one
+  file, in vanilla JS (no React, no Babel), the V1 convention.
+
+  Architecture (load order matters):
+    1. core.js            — window.V1 namespace: helpers, nav models,
+                            roles, the page registry.
+    2. chrome.js          — the V1 shell: top bar + account/role menu,
+                            search pill, primary + Settings sidebars.
+    3. pages/rate-engine.js — shared data + math layer (loads before its
+                            consumers, like v2's data modules).
+    4. pages/*.js         — page modules that register on V1.pages.
+    5. app.js             — the root: state, router, wiring; boots last.
+
+  Self-contained on the Flex Work V1 design system in vendor/
+  (vendor/v1-tokens.css — Dayforce Blue, Gilroy + Helvetica — and
+  FontAwesome 5 Solid). Changes here are logged in
+  Flex Work V1 Changelog.html (the single source of truth).
+
+  Clickable surfaces (everything else is inert chrome):
+    · Agencies            → Bright Staffing agency detail (accordion cards)
+    · Settings            → settings sub-nav (Policies / Configuration / …)
+    · Settings → Pricing  → rate-card automation (template + real upload)
+  ─────────────────────────────────────────────────────────────────────
+-->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dayforce Flex Work · V1</title>
+  <!-- Flex Work V1 design system — tokens (Gilroy + Helvetica, Dayforce
+       Blue palette) and FontAwesome 5 Solid (the V1 product icon set). -->
+  <link rel="stylesheet" href="vendor/v1-tokens.css" />
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="styles-prototype.css" />
+  <link rel="stylesheet" href="styles-agencies.css" />
+  <link rel="stylesheet" href="styles-agencies-list.css" />
+  <link rel="stylesheet" href="styles-agencies-deactivated.css" />
+  <link rel="stylesheet" href="styles-agencies-invoices.css" />
+  <link rel="stylesheet" href="styles-agencies-invite.css" />
+  <link rel="stylesheet" href="styles-agency-contract.css" />
+  <link rel="stylesheet" href="styles-pricing.css" />
+  <link rel="stylesheet" href="styles-feature-flags.css" />
+  <link rel="stylesheet" href="styles-dashboard.css" />
+  <link rel="stylesheet" href="styles-manager.css" />
+  <link rel="stylesheet" href="styles-book-now.css" />
+  <link rel="stylesheet" href="styles-home.css" />
+  <link rel="stylesheet" href="styles-leads.css" />
+  <link rel="stylesheet" href="styles-jobs.css" />
+  <link rel="stylesheet" href="styles-job-detail.css" />
+  <link rel="stylesheet" href="styles-timesheets.css" />
+  <link rel="stylesheet" href="styles-workforce.css" />
+  <link rel="stylesheet" href="styles-agency-workforce.css" />
+  <link rel="stylesheet" href="styles-talent-detail.css" />
+  <link rel="stylesheet" href="styles-applicant-detail.css" />
+  <link rel="stylesheet" href="styles-clients.css" />
+  <link rel="stylesheet" href="styles-agency-clients.css" />
+  <link rel="stylesheet" href="styles-agency-jobs.css" />
+  <link rel="stylesheet" href="styles-agency-exports.css" />
+  <link rel="stylesheet" href="styles-agency-job-detail.css" />
+  <link rel="stylesheet" href="styles-company.css" />
+  <link rel="stylesheet" href="styles-search.css" />
+  <!-- Global: single-line table cells + ellipsis truncation + hover reveal. -->
+  <link rel="stylesheet" href="styles-table-truncate.css" />
+  <!-- Global: interactive checkbox filter popovers on every value-filter pill. -->
+  <link rel="stylesheet" href="styles-filters.css" />
+  <!-- Worker mobile preview (account menu → Worker) — the emulated iPhone
+       side panel. Clarika + Everest tokens are SCOPED to the panel subtree
+       (#worker-panel-root); the V1 chrome stays on vendor/v1-tokens.css. -->
+  <link rel="stylesheet" href="vendor/clarika/fonts.css" />
+  <link rel="stylesheet" href="vendor/evr-worker-tokens.css" />
+  <link rel="stylesheet" href="styles-worker.css" />
+  <!-- Manager (Mobile) preview (account menu → Manager (Mobile)) — reuses
+       the Worker panel's stage/dock chrome; this sheet styles only the
+       app inside the iPhone frame. -->
+  <link rel="stylesheet" href="styles-manager-mobile.css" />
+</head>
+<body>
+  <div id="app" class="proto-app"></div>
+  <div class="proto-toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <!-- V1 core — shared namespace, helpers, nav models, page registry. -->
+  <script src="core.js"></script>
+  <!-- Multi-org data layer — industry profiles, the seeded generator, and
+       the active-org store (V1.org()). Loads after core, before chrome +
+       pages so module-scope reads of V1.org() resolve to the active org. -->
+  <script src="data/industries.js"></script>
+  <script src="data/countries.js"></script>
+  <script src="data/generate.js"></script>
+  <script src="data/store.js"></script>
+  <!-- Persistent booking records — confirmed Book Now bookings, saved
+       per org to localStorage and read by My Staffing + the dashboard
+       calendar (later: Admin / Agency / Worker views). -->
+  <script src="data/bookings.js"></script>
+  <!-- Everest icon map — inline SVGs for the Settings sub-nav (only Everest surface). -->
+  <script src="everest-icons.js"></script>
+  <!-- V1 chrome — top bar, sidebars, search. -->
+  <script src="chrome.js"></script>
+  <!-- Global search overlay — ⌘K / sidebar pill launcher. -->
+  <script src="search.js"></script>
+  <!-- Shared data + math layer (loads before its consumers). -->
+  <script src="pages/rate-engine.js"></script>
+  <!-- Page modules — register on window.V1.pages. -->
+  <script src="pages/home.js"></script>
+  <script src="pages/dashboard-insights.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/manager-dashboard.js"></script>
+  <script src="pages/my-staffing.js"></script>
+  <script src="pages/my-team.js"></script>
+  <script src="pages/managers.js"></script>
+  <script src="pages/manager-accreditations.js"></script>
+  <script src="pages/manager-payment.js"></script>
+  <script src="pages/manager-feedback.js"></script>
+  <script src="pages/manager-refer.js"></script>
+  <script src="pages/book-now-assignment.js"></script>
+  <script src="pages/book-now.js"></script>
+  <script src="pages/book-now-checkout.js"></script>
+  <script src="pages/leads.js"></script>
+  <script src="pages/jobs.js"></script>
+  <script src="pages/job-detail.js"></script>
+  <script src="pages/timesheets.js"></script>
+  <script src="pages/applicants.js"></script>
+  <script src="pages/applicant-detail.js"></script>
+  <script src="pages/talent.js"></script>
+  <script src="pages/talent-detail.js"></script>
+  <script src="pages/denied.js"></script>
+  <script src="pages/terminated.js"></script>
+  <script src="pages/clients.js"></script>
+  <script src="pages/agency-clients.js"></script>
+  <script src="pages/agency-jobs.js"></script>
+  <script src="pages/agency-exports.js"></script>
+  <script src="pages/agency-workforce.js"></script>
+  <script src="pages/agency-job-detail.js"></script>
+  <script src="pages/agency-settings.js"></script>
+  <script src="pages/company.js"></script>
+  <script src="pages/client-records.js"></script>
+  <script src="pages/agencies-list.js"></script>
+  <script src="pages/agencies-deactivated.js"></script>
+  <script src="pages/agencies-invoices.js"></script>
+  <script src="pages/agencies-invite.js"></script>
+  <script src="pages/agencies.js"></script>
+  <script src="pages/agency-contract.js"></script>
+  <script src="pages/pricing.js"></script>
+  <script src="pages/feature-flags.js"></script>
+  <script src="pages/settings.js"></script>
+  <!-- Global table enhancement — single-line truncation + hover reveal. -->
+  <script src="table-truncate.js"></script>
+  <!-- Global filter popovers — interactive checkbox filters on every pill. -->
+  <script src="filters.js"></script>
+  <!-- Worker mobile preview — the one React island in the V1 app. React +
+       Babel power ONLY the emulated worker phone (pages/worker-mobile.jsx,
+       ported 1:1 from the v2 prototype); the V1 shell stays vanilla JS. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" data-presets="react" src="ios-frame.jsx"></script>
+  <script type="text/babel" data-presets="react" src="pages/worker-mobile.jsx"></script>
+  <!-- Manager (Mobile) preview — same React island, same iPhone frame. -->
+  <script type="text/babel" data-presets="react" src="pages/manager-mobile.jsx"></script>
+  <!-- Vanilla host: worker pool shim + V1WorkerPanel.open()/close(). -->
+  <script src="worker-panel.js"></script>
+  <!-- Vanilla host: V1ManagerMobilePanel.open()/close(). -->
+  <script src="manager-mobile-panel.js"></script>
+  <!-- Root — owns state, routes, wires, boots. Loaded LAST. -->
+  <script src="app.js"></script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#app [aria-label="Dayforce Flex Work"] >:is(img,video) { height: 24px !important }
+#app [aria-label="Dayforce Flex Work"] >:is(img,video) { height: 2px !important }
+#app [aria-label="Dayforce Flex Work"] >:is(img,video) { height: 24px !important }
+#app [aria-label="Dayforce Flex Work"] >:is(img,video) { height: 24px !important }
+</style>

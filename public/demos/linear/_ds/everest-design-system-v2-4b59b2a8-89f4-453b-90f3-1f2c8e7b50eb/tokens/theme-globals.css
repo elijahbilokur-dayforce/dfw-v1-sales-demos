@@ -1,0 +1,39 @@
+.evrDisplay1Text { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-7xl); font-weight: var(--evr-demi-bold-weight); line-height: var(--evr-line-height-3xl-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrDisplay1Text + .evrDisplay1Text { margin-block-start: var(--evr-paragraph-spacing-4xl); }
+.evrDisplay2Text { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-6xl); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-2xl-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrDisplay2Text + .evrDisplay2Text { margin-block-start: var(--evr-paragraph-spacing-3xl); }
+.evrHeading1 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-5xl); font-weight: var(--evr-bold-weight); line-height: var(--evr-line-height-xl-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrHeading1 + .evrHeading1 { margin-block-start: var(--evr-paragraph-spacing-2xl); }
+.evrHeading2 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-3xl); font-weight: var(--evr-bold-weight); line-height: var(--evr-line-height-md-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrHeading2 + .evrHeading2 { margin-block-start: var(--evr-paragraph-spacing-xl); }
+.evrHeading3 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-2xl); font-weight: var(--evr-demi-bold-weight); line-height: var(--evr-line-height-sm-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrHeading3 + .evrHeading3 { margin-block-start: var(--evr-paragraph-spacing-lg); }
+.evrHeading4 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-xl); font-weight: var(--evr-demi-bold-weight); line-height: var(--evr-line-height-xs-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-highemp); }
+.evrHeading4 + .evrHeading4 { margin-block-start: var(--evr-paragraph-spacing-md); }
+._evrBodyText1 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-lg); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-sm-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-default); }
+._evrBodyText2 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-md); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-2xs-rem); letter-spacing: var(--evr-letter-spacing-sm-md); color: var(--evr-content-primary-default); }
+.evrBodyText1 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-lg); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-sm-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-default); }
+.evrBodyText2 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-md); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-2xs-rem); letter-spacing: var(--evr-letter-spacing-sm-md); color: var(--evr-content-primary-default); }
+.evrBodyText { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-lg); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-sm-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-default); }
+.evrBodyText + .evrBodyText { margin-block-start: var(--evr-paragraph-spacing-2xs-xs); }
+.evrCaptionText { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-sm-md); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-2xs-rem); letter-spacing: var(--evr-letter-spacing-sm-md); color: var(--evr-content-primary-lowemp); }
+.evrUtilityText1 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-lg); font-weight: var(--evr-medium-weight); line-height: var(--evr-line-height-2xs-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-default); }
+.evrUtilityText1 + .evrUtilityText1 { margin-block-start: var(--evr-paragraph-spacing-2xs); }
+.evrUtilityText2 { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-heading); font-size: var(--evr-font-size-md); font-weight: var(--evr-medium-weight); line-height: var(--evr-line-height-3xs-rem); letter-spacing: var(--evr-letter-spacing-default); color: var(--evr-content-primary-default); }
+.evrUtilityText2 + .evrUtilityText2 { margin-block-start: var(--evr-paragraph-spacing-3xs); }
+@media only screen and (max-width: 768px) {
+  .evrDisplay1Text { font-size: var(--evr-font-size-6xl); line-height: var(--evr-line-height-2xl-rem); }
+  .evrDisplay2Text { font-size: var(--evr-font-size-5xl); line-height: var(--evr-line-height-xl-rem); }
+  .evrHeading1 { font-size: var(--evr-font-size-4xl); line-height: var(--evr-line-height-lg-rem); }
+  .evrHeading2 { font-size: var(--evr-font-size-2xl); line-height: var(--evr-line-height-sm-rem); }
+  .evrHeading3 { font-size: var(--evr-font-size-xl); line-height: var(--evr-line-height-xs-rem); }
+  .evrHeading4 { font-size: var(--evr-font-size-lg); line-height: var(--evr-line-height-2xs-rem); }
+  .evrBodyText { margin-block: 0px; margin-inline: 0px; padding-block: 0px; padding-inline: 0px; font-variant-ligatures: none; font-family: var(--evr-font-family-body); font-size: var(--evr-font-size-md); font-weight: var(--evr-regular-weight); line-height: var(--evr-line-height-2xs-rem); letter-spacing: var(--evr-letter-spacing-sm-md); }
+  .evrBodyText + .evrBodyText { margin-block-start: var(--evr-paragraph-spacing-2xs); }
+}
+.evrBold { font-weight: var(--evr-bold-weight); }
+.evrDemiBold { font-weight: var(--evr-demi-bold-weight); }
+.evrInverse { color: var(--evr-content-primary-inverse); }
+.evrHyperlink { color: var(--evr-interactive-primary-default); text-decoration: underline; }
+.evrHyperlink:hover { color: var(--evr-interactive-primary-hovered); }
+.evrHyperlink:active { color: var(--evr-interactive-primary-pressed); }

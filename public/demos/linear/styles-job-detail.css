@@ -1,0 +1,268 @@
+/* =====================================================================
+   Flex Work V1 — Past Job record detail (Jobs → Past → record)
+   Builds on the company/agency record vocabulary (.proto-acc / .cmp-*).
+   Scoped under .proto-app. Page module: pages/job-detail.js.
+   ===================================================================== */
+
+/* ---------- Hero ------------------------------------------------------ */
+.jd-hero {
+  display: flex; align-items: stretch;
+  padding: 0; overflow: hidden;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
+}
+.jd-hero-main {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 36px;
+  flex-wrap: nowrap;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 30px 36px;
+}
+
+/* client avatar column (NO PHOTO, like the client records) */
+.jd-hero-logo {
+  flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+
+/* identity + meta */
+.jd-hero-body { flex: 1 1 auto; min-width: 0; }
+.jd-title {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 26px; line-height: 1.15; letter-spacing: -0.3px;
+  color: var(--text-0); margin: 0 0 4px;
+}
+.jd-parent {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; cursor: pointer; padding: 0;
+  margin: 0 0 12px; font-family: var(--font-body); font-size: 14px;
+  color: var(--text-0);
+}
+.jd-parent:hover { color: var(--primary-0); }
+.jd-parent-caret { font-size: 11px; color: var(--text-0); }
+
+.jd-hero-cols { display: flex; gap: 56px; flex-wrap: nowrap; }
+.jd-hero-id { flex: 0 1 auto; min-width: 250px; }
+.jd-line {
+  font-family: var(--font-body); font-size: 14px; color: var(--text-1);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.jd-line .k-strong { color: var(--text-0); font-weight: 700; }
+.jd-line--muted { color: #908f8f; }
+.jd-line .jd-k { color: var(--text-1); }
+.jd-line .mono { font-family: var(--font-body); font-size: 13px; color: var(--text-0); }
+.jd-line b { color: var(--text-0); font-weight: 700; }
+
+.jd-hero-meta { flex: 1 1 320px; min-width: 300px; max-width: 520px; padding-top: 2px; }
+.jd-meta-row { display: flex; gap: 64px; margin-bottom: 24px; }
+.jd-meta { text-align: center; }
+.jd-meta .v {
+  display: block; font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 1.1; color: var(--text-0); white-space: nowrap;
+}
+.jd-meta .l { display: block; margin-top: 7px; font-family: var(--font-body); font-size: 14px; color: var(--text-1); }
+
+.jd-bar { height: 9px; border-radius: 6px; background: #ececec; overflow: hidden; }
+.jd-bar-fill { height: 100%; border-radius: 6px; background: var(--success-0); }
+.jd-meta-foot { display: flex; align-items: center; margin-top: 16px; }
+.jd-fulfilled {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 18px; color: var(--text-0);
+}
+.jd-status {
+  margin-left: auto;
+  display: inline-flex; align-items: center;
+  background: #ececec; border-radius: 4px; padding: 9px 12px;
+  font-family: var(--font-body); font-size: 14px; color: var(--text-0);
+  white-space: nowrap;
+}
+.jd-status b { font-weight: 700; }
+
+/* location map — fills the card's right edge */
+.jd-hero-map {
+  flex: 0 0 36%; min-width: 300px; min-height: 280px;
+  position: relative; background: #e8eaed;
+}
+.jd-map-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- "Only preferred staff" info banner ------------------------ */
+.jd-banner {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--info-0); color: #fff;
+  border-radius: var(--radius-md);
+  padding: 17px 26px;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.4;
+}
+.jd-banner-ico { width: 22px; height: 22px; flex: 0 0 auto; }
+.jd-banner-ico .proto-fa { font-size: 20px; color: #fff; }
+
+/* ---------- Section header extras -------------------------------------- */
+/* Single-line section titles — truncate with an ellipsis instead of
+   wrapping inside the header. */
+.jd-acc-title { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; min-width: 0; }
+.jd-title-text {
+  flex: 0 1 auto; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jd-pref-badge {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--info-0); color: #fff;
+  border-radius: 100px; padding: 6px 14px 6px 10px;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 13px; line-height: 1; letter-spacing: 0.1px;
+}
+.jd-pref-ico { width: 14px; height: 14px; }
+.jd-pref-ico .proto-fa { font-size: 14px; color: #fff; }
+
+/* live-booking headers carry several controls — let the cluster shrink
+   and wrap instead of overflowing the card (cmp-acc-action computes a
+   max-content flex-basis by default and would never wrap). */
+.jd-acc .cmp-acc-action {
+  flex: 0 1 auto; min-width: 0;
+  flex-wrap: wrap; gap: 10px 16px;
+  justify-content: flex-end;
+}
+
+/* ---------- Job Details field grid (column flow, like production) ------ */
+.jd-fields {
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 30px 40px;
+  padding: 28px 0 14px;
+}
+.jd-fields .cmp-f-v { font-size: 15px; }
+.jd-link {
+  border: 0; background: transparent; cursor: pointer; padding: 0;
+  font-family: var(--font-body); font-size: 15px; color: var(--info-0);
+  text-align: left;
+}
+.jd-link:hover { text-decoration: underline; }
+
+/* ---------- Roster + Managers tables ----------------------------------- */
+.jd-table thead th, .jd-table tbody td { white-space: nowrap; }
+.jd-rosterwrap { padding-bottom: 6px; }
+.jd-name-cell { display: inline-flex; align-items: center; gap: 10px; }
+.jd-avatar {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary-1); color: var(--primary-0);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 12px;
+}
+.jd-c-menu { width: 36px; text-align: right; }
+.jd-menu {
+  border: 0; background: transparent; cursor: pointer; padding: 4px 6px;
+  color: #908f8f; display: inline-flex;
+}
+.jd-menu .proto-fa { font-size: 15px; }
+.jd-menu:hover { color: var(--text-0); }
+
+/* striped manager directory (production zebra rows) */
+.jd-table--striped tbody tr:nth-child(even) td { background: #f7f7f7; }
+.jd-table--striped tbody tr:hover td { background: #f0f3f7; }
+
+/* Managers footer — records left, pager centered, page-size right */
+.jd-mgr-foot { gap: 12px 20px; }
+
+/* ---------- Attire / Special instructions / Responsibilities boxes ----- */
+.jd-boxes { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+.jd-box {
+  display: flex; gap: 28px;
+  border: 1px solid #e7e7e7; border-radius: 2px;
+  padding: 20px 24px; min-height: 64px; box-sizing: border-box;
+}
+.jd-box-k {
+  flex: 0 0 150px; font-family: var(--font-body); font-size: 14px;
+  color: #908f8f; padding-top: 2px;
+}
+.jd-box--empty { align-items: center; }
+.jd-box--empty .jd-box-k { padding-top: 0; }
+.jd-box-v {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  color: var(--text-0); overflow-wrap: anywhere;
+}
+
+/* ---------- Accreditations tabs ----------------------------------------- */
+.jd-tabs { display: flex; gap: 6px; padding-top: 18px; }
+.jd-tab {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 12px 30px 14px;
+  font-family: var(--font-display); font-weight: var(--fw-semibold, 600);
+  font-size: 16px; line-height: 1.2; color: #9b9b9b;
+  border-bottom: 3px solid transparent;
+  transition: color 120ms;
+}
+.jd-tab:hover { color: var(--text-0); }
+.jd-tab.active { color: var(--text-0); font-weight: var(--fw-bold); border-bottom-color: #1f1f1f; }
+.jd-acc-group { padding: 28px 4px 8px; }
+.jd-acc-label { font-family: var(--font-body); font-size: 13px; color: #908f8f; margin-bottom: 12px; }
+.jd-acc-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 15px; color: var(--text-0);
+  padding-bottom: 16px; border-bottom: 1px solid #e9e9e9;
+  max-width: 620px;
+}
+.jd-info { width: 16px; height: 16px; }
+.jd-info .proto-fa { font-size: 15px; color: var(--info-0); }
+
+/* ---------- Team Chat ---------------------------------------------------- */
+.jd-chat { display: flex; flex-direction: column; gap: 18px; padding-top: 26px; }
+.jd-msg {
+  display: flex; gap: 18px; align-items: flex-start;
+  background: #f7f7f7; border-radius: 2px;
+  padding: 20px 22px;
+}
+.jd-msg-avatar {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--primary-1); color: var(--primary-0);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 15px;
+}
+.jd-msg-meta { flex: 0 0 280px; min-width: 0; }
+.jd-msg-name { font-family: var(--font-body); font-size: 15px; color: var(--text-0); margin-bottom: 5px; }
+.jd-msg-sub { font-family: var(--font-body); font-size: 13px; color: #908f8f; margin-bottom: 3px; }
+.jd-msg-text {
+  flex: 1 1 auto; min-width: 0; padding-top: 2px;
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--text-0);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive ---------------------------------------------------- */
+/* Desktop + tablet: keep the hero content on a single row; if it can't
+   fit, .jd-hero-main scrolls horizontally (like the client records). */
+@media (max-width: 1240px) {
+  .jd-hero-cols { gap: 36px; }
+  .jd-meta-row { gap: 40px; }
+  .jd-hero-map { flex-basis: 30%; min-width: 240px; }
+}
+@media (max-width: 960px) {
+  .jd-hero { flex-direction: column; }
+  .jd-hero-map { flex: 0 0 auto; width: 100%; min-height: 220px; height: 220px; }
+  .jd-fields { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Mobile: reflow into stacked rows (avatar + identity, then meta),
+   mirroring the client-record hero. */
+@media (max-width: 640px) {
+  .jd-hero-main {
+    flex-wrap: wrap;
+    overflow: visible;
+    align-items: flex-start;
+    gap: var(--space-4) var(--space-5);
+    padding: 24px;
+  }
+  .jd-hero-cols { flex-wrap: wrap; gap: 28px; }
+  .jd-hero-id { flex: 1 1 100%; min-width: 0; }
+  .jd-hero-meta { flex: 1 1 100%; min-width: 0; max-width: none; }
+  .jd-title { font-size: 22px; }
+  .jd-meta-row { gap: 32px; }
+  .jd-meta { text-align: left; }
+  .jd-fields { grid-template-columns: minmax(0, 1fr); }
+  .jd-msg { flex-wrap: wrap; }
+  .jd-msg-meta { flex: 1 1 auto; }
+  .jd-msg-text { flex-basis: 100%; }
+  .jd-box { flex-direction: column; gap: 10px; }
+  .jd-box-k { flex: 0 0 auto; }
+}

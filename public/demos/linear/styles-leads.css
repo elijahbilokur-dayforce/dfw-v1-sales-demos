@@ -1,0 +1,111 @@
+/* =====================================================================
+   Flex Work V1 — Leads list
+   ---------------------------------------------------------------------
+   Shares the Agencies → Active vocabulary: the V1 Section card
+   (.agl-card / .agl-head / .agl-table-wrap / .agl-table from
+   styles-agencies-list.css) wraps the list, so the header, hairlines,
+   #908f8f column heads, #f9f9f9 zebra and #ebf8ff hover all match the
+   Active Agencies page 1:1. This file only adds the Leads-specific bits:
+   the search field, sortable header glyphs, the open-row action and the
+   DataTables-style pager footer (Dayforce Blue). Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Search field (sits in the card's filter row) -------------- */
+.leads-filters { display: flex; align-items: center; }
+.leads-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 248px; max-width: 100%; height: 40px; box-sizing: border-box;
+  padding: 8px 10px;
+  background: #F9F9F9; border: 1px solid #EEEEEE; border-radius: 4px;
+}
+.leads-search-input {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--text-0);
+}
+.leads-search-input::placeholder { color: #908f8f; }
+.leads-search-btn {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.leads-search-btn .proto-ico { width: 24px; height: 24px; }
+.leads-search-btn .proto-fa { font-size: 24px; color: #737373; transition: color 120ms; }
+.leads-search-btn:hover .proto-fa { color: var(--text-0); }
+
+/* ---------- Table — sortable headers + open action (on .agl-table) ----- */
+.leads-table thead th { cursor: pointer; user-select: none; }
+.leads-table thead th.leads-c-act { cursor: default; }
+.leads-table th .leads-th { display: flex; align-items: center; gap: 10px; }
+.leads-sort { margin-left: auto; color: #c7c7c7; }
+.leads-sort.is-on { color: var(--primary-0); }
+.leads-table thead th.is-emph { background: #f6f6f6; }
+.leads-table thead th:hover:not(.leads-c-act) { background: #f6f6f6; }
+
+/* first/last cell padding to match the agencies card edges */
+.leads-table th:first-child, .leads-table td:first-child { padding-left: 24px !important; }
+.leads-table th:last-child,  .leads-table td:last-child  { padding-right: 24px !important; }
+
+/* zebra + hover (same colours as .agl-row) */
+.leads-table tbody tr:nth-child(even) td { background: #f9f9f9; }
+.leads-table tbody tr:hover td { background: #f2f2f2; }
+
+/* open-in-new action column */
+.leads-c-act { width: 56px; text-align: right; white-space: nowrap; }
+.leads-open {
+  border: 0; background: transparent; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #282828; transition: background-color 120ms;
+}
+.leads-open:hover { background: #e6eefc; color: var(--primary-0); }
+.leads-open .proto-fa { font-size: 17px; }
+
+/* clickable converted-lead rows — open the client record they became */
+.proto-app .leads-row--link { cursor: pointer; }
+.proto-app .leads-row--link:hover td { background: #f7f9fc; }
+.proto-app .leads-row--link:hover .leads-open { background: #e6eefc; color: var(--primary-0); }
+
+/* ---------- Pager footer (DataTables-style, inside the card) ----------- */
+.leads-foot {
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px 30px; border-top: 1px solid #eeeeee; background: #fff;
+}
+.leads-records {
+  font-family: var(--font-body); font-size: 14px; color: #908f8f; white-space: nowrap;
+}
+.leads-pagination { display: flex; align-items: center; gap: 6px; margin: 0 auto; }
+.leads-pg-icon {
+  width: 30px; height: 30px; border-radius: 6px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; color: #737373;
+}
+.leads-pg-icon .proto-fa { font-size: 14px; }
+.leads-pg-icon:hover { background: #f2f2f2; }
+.leads-pg-icon.is-disabled { color: #d5d5d5; cursor: default; }
+.leads-pg-icon.is-disabled:hover { background: transparent; }
+.leads-pg {
+  min-width: 30px; height: 30px; border-radius: 6px; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 14px; color: var(--primary-0); padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.leads-pg:hover:not(.is-active) { background: #eaf1fd; }
+.leads-pg.is-active { background: var(--primary-0); color: #fff; }
+.leads-pg-dots { color: #9f9f9f; padding: 0 2px; display: inline-flex; align-items: center; }
+.leads-pg-dots .proto-fa { font-size: 13px; }
+.leads-show { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.leads-show span { font-family: var(--font-body); font-size: 14px; color: #202020; }
+.leads-select { position: relative; display: inline-flex; align-items: center; }
+.leads-select-el {
+  appearance: none; -webkit-appearance: none;
+  height: 40px; padding: 0 34px 0 12px;
+  border: 1px solid var(--grayscale-3); border-radius: 6px; background: #fff;
+  font-family: var(--font-body); font-size: 14px; color: #202020; cursor: pointer;
+}
+.leads-select-chev {
+  position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; width: 12px; height: 12px;
+}
+.leads-select-chev .proto-fa { font-size: 12px; color: #908f8f; }
+
+@media (max-width: 768px) {
+  .leads-foot { flex-wrap: wrap; }
+}

@@ -1,0 +1,241 @@
+/* =====================================================================
+   Flex Work V1 — Settings → Pricing (rate-card automation)
+   Rebuilt on the V1 design system (Gilroy + Helvetica, Dayforce Blue,
+   teal accents, FontAwesome). Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Pricing: upload flow -------------------------------------- */
+.proto-steps { display: flex; flex-direction: column; gap: 24px; }
+.proto-step { display: flex; gap: 20px; }
+.proto-step-num {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary-1); color: var(--primary-0);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 15px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.proto-step-num .proto-fa { font-size: 14px; }
+.proto-step.is-done .proto-step-num { background: var(--success-0); color: #fff; }
+.proto-step-body { flex: 1 1 auto; min-width: 0; }
+.proto-step-body h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 18px; line-height: 1.3; color: var(--text-0); margin: 0 0 4px; }
+.proto-step-body p { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-1); margin: 0 0 16px; max-width: 64ch; }
+
+.proto-dropzone {
+  border: 2px dashed var(--grayscale-3);
+  border-radius: 12px;
+  background: #f9f9f9;
+  padding: 40px 32px;
+  text-align: center;
+  transition: border-color 150ms, background 150ms;
+  cursor: pointer;
+}
+.proto-dropzone:hover, .proto-dropzone.is-drag {
+  border-color: var(--primary-0);
+  background: #ebf8ff;
+}
+.proto-dropzone .dz-ico { width: 40px; height: 40px; margin: 0 auto 8px; }
+.proto-dropzone .dz-ico .proto-fa { font-size: 38px; color: var(--primary-0); }
+.proto-dropzone .dz-title { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 17px; line-height: 1.3; color: var(--text-0); }
+.proto-dropzone .dz-sub { font-family: var(--font-body); font-size: 13px; color: var(--text-1); margin-top: 4px; }
+.proto-dropzone .dz-browse { color: var(--primary-0); font-weight: 700; }
+
+.proto-filechip {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fff;
+}
+.proto-filechip .fc-ico { width: 32px; height: 32px; flex: 0 0 auto; }
+.proto-filechip .fc-ico .proto-fa { font-size: 30px; color: #1d7044; }
+.proto-filechip .fc-main { flex: 1 1 auto; min-width: 0; }
+.proto-filechip .fc-name { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 14px; color: var(--text-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proto-filechip .fc-meta { font-family: var(--font-body); font-size: 13px; color: var(--text-1); }
+.proto-filechip .fc-x { border: 0; background: transparent; cursor: pointer; color: var(--text-1); padding: 6px; border-radius: 4px; display: inline-flex; }
+.proto-filechip .fc-x:hover { background: #f6f6f6; color: var(--text-0); }
+.proto-filechip .fc-x .proto-fa { font-size: 14px; }
+
+/* preview / computed table (V1 fw-table) */
+.proto-table-wrap { overflow-x: auto; border: 1px solid #eeeeee; border-radius: 6px; margin-top: 16px; }
+.proto-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 14px; }
+.proto-table th, .proto-table td { padding: 12px 14px; text-align: left; white-space: nowrap; }
+.proto-table thead th {
+  background: #f9f9f9;
+  font-family: var(--font-body); font-weight: 700; font-size: 13px; line-height: 1.3; letter-spacing: 0.24px;
+  color: #908f8f;
+  border-bottom: 1px solid #eeeeee;
+}
+.proto-table tbody td { border-bottom: 1px solid #eeeeee; color: #1f1f1f; letter-spacing: 0.24px; }
+.proto-table tbody tr:nth-child(even) td { background: #f9f9f9; }
+.proto-table tbody tr:last-child td { border-bottom: 0; }
+.proto-table .num { font-variant-numeric: tabular-nums; }
+
+/* status banner (success) */
+.proto-banner {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #b6ecd0;
+  background: var(--success-bg);
+  margin-bottom: var(--space-3);
+}
+.proto-banner .proto-ico { width: 22px; height: 22px; flex: 0 0 auto; }
+.proto-banner .proto-fa { font-size: 20px; color: #0a8d57; }
+.proto-banner b { color: var(--text-0); }
+.proto-banner .bn-text { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-1); }
+
+/* =====================================================================
+   Rate Automation v0.79 — parsed-file summary, pay rate engine.
+   ===================================================================== */
+
+/* ---------- Parsed-file summary --------------------------------------- */
+.proto-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.proto-sumcard {
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px 20px;
+}
+.proto-sumcard .sc-ico { width: 22px; height: 22px; margin-bottom: 10px; }
+.proto-sumcard .sc-ico .proto-fa { font-size: 20px; color: var(--text-1); }
+.proto-sumcard .sc-v { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 26px; line-height: 1; color: var(--text-0); display: block; }
+.proto-sumcard .sc-l { font-family: var(--font-body); font-size: 13px; line-height: 1.45; color: var(--text-1); margin-top: 6px; }
+.proto-sumcard .sc-l b { color: var(--text-0); font-weight: 700; }
+
+/* ---------- Pay rate engine: flow strip ------------------------------- */
+.proto-engine-head {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.proto-engine-head h2 { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 20px; color: var(--text-0); margin: 0; letter-spacing: -0.1px; }
+.proto-engine-head p { font-family: var(--font-body); font-size: 14px; color: var(--text-1); margin: 0; }
+
+.proto-flow {
+  display: flex; align-items: stretch; gap: 0;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.proto-flow-stage {
+  flex: 1 1 0; min-width: 132px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #f9f9f9;
+  padding: 16px;
+}
+.proto-flow-stage .fs-ico {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  margin-bottom: 10px;
+}
+.proto-flow-stage .fs-ico .proto-fa { font-size: 17px; color: var(--primary-0); }
+.proto-flow-stage.is-out .fs-ico { background: var(--primary-0); border-color: var(--primary-0); }
+.proto-flow-stage.is-out .fs-ico .proto-fa { color: #fff; }
+.proto-flow-stage .fs-step { font-family: var(--font-body); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: #908f8f; }
+.proto-flow-stage .fs-title { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 15px; line-height: 1.25; color: var(--text-0); margin-top: 4px; }
+.proto-flow-stage .fs-sub { font-family: var(--font-body); font-size: 12px; line-height: 1.4; color: var(--text-1); margin-top: 4px; }
+.proto-flow-arrow {
+  flex: 0 0 26px; display: flex; align-items: center; justify-content: center;
+  color: #c8c8c8;
+}
+.proto-flow-arrow .proto-fa { font-size: 16px; }
+
+/* ---------- Pay rate engine: worked example --------------------------- */
+.proto-engine-panel {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;
+  margin-top: 32px;
+}
+.proto-build-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.proto-build-head .bh-label { font-family: var(--font-body); font-size: 13px; color: var(--text-1); }
+.proto-select { position: relative; display: inline-flex; align-items: center; }
+.proto-select select {
+  appearance: none; -webkit-appearance: none;
+  font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 1;
+  color: var(--text-0);
+  background: #fff;
+  border: 1px solid var(--grayscale-3);
+  border-radius: var(--radius-input);
+  padding: 10px 38px 10px 14px; cursor: pointer; max-width: 320px;
+}
+.proto-select::after {
+  content: ""; position: absolute; right: 14px; pointer-events: none;
+  width: 9px; height: 9px; border-right: 2px solid #908f8f;
+  border-bottom: 2px solid #908f8f;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* build-up rows */
+.proto-build { display: flex; flex-direction: column; }
+.proto-engine-panel > * { min-width: 0; }
+.proto-build-row {
+  display: grid; grid-template-columns: minmax(96px, 184px) minmax(48px, 1fr) 84px; align-items: center;
+  gap: 16px; padding: 9px 0;
+}
+.proto-build-row .br-label { font-family: var(--font-body); font-size: 14px; color: var(--text-0); display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.proto-build-row .br-label .br-pct { font-family: var(--font-body); font-size: 12px; color: var(--text-1); }
+.proto-build-track { height: 18px; border-radius: 4px; background: #f0f0f0; overflow: hidden; }
+.proto-build-fill { height: 100%; border-radius: 4px; transition: width 280ms cubic-bezier(.4,0,.2,1); }
+.proto-build-fill.is-base { background: var(--primary-0); }
+.proto-build-fill.is-oncost { background: var(--teal-0); }
+.proto-build-fill.is-margin { background: var(--chart-purple); }
+.proto-build-row .br-val { font-family: var(--font-body); font-weight: 600; font-size: 15px; line-height: 1; color: var(--text-0); text-align: right; font-variant-numeric: tabular-nums; }
+.proto-build-row .br-val.is-add { color: var(--text-1); }
+.proto-build-row.is-subtotal {
+  border-top: 1px solid var(--grayscale-3);
+  margin-top: 4px; padding-top: 12px;
+}
+.proto-build-row.is-subtotal .br-label { font-family: var(--font-display); font-weight: 700; color: var(--text-0); }
+.proto-build-row.is-total {
+  border-top: 2px solid var(--text-0);
+  margin-top: 6px; padding-top: 14px;
+}
+.proto-build-row.is-total .br-label { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 18px; line-height: 1.2; color: var(--text-0); }
+.proto-build-row.is-total .br-val { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 22px; line-height: 1; color: var(--primary-0); }
+
+/* example side panel */
+.proto-example-side {
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #f9f9f9;
+  padding: 24px;
+  align-self: start;
+}
+.proto-example-side .es-title { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 15px; line-height: 1.3; color: var(--text-0); margin-bottom: 12px; }
+.proto-trace { display: flex; flex-direction: column; gap: 0; }
+.proto-trace-row {
+  display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;
+  border-bottom: 1px dashed #e8e8e8;
+}
+.proto-trace-row:last-child { border-bottom: 0; }
+.proto-trace-row .tr-k { font-family: var(--font-body); font-size: 13px; color: var(--text-1); flex: 0 0 96px; }
+.proto-trace-row .tr-v { font-family: var(--font-body); font-size: 13px; color: var(--text-0); font-weight: 600; }
+.proto-trace-row .tr-v .tr-tag {
+  display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 11px; line-height: 1;
+  padding: 4px 8px; border-radius: 100px;
+  background: var(--teal-1); color: var(--teal-2);
+}
+.proto-margin-callout {
+  margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.proto-margin-callout .mc-l { font-family: var(--font-body); font-size: 13px; color: var(--text-1); }
+.proto-margin-callout .mc-v { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 18px; line-height: 1; color: #0a8d57; font-variant-numeric: tabular-nums; }
+
+/* engine note */
+.proto-engine-note {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin-top: 24px; padding: 14px 16px;
+  border-radius: 8px;
+  background: #ebf8ff;
+  border: 1px solid #cfe7fb;
+}
+.proto-engine-note .proto-ico { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 1px; }
+.proto-engine-note .proto-fa { font-size: 16px; color: var(--primary-0); }
+.proto-engine-note p { font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--text-1); margin: 0; }
+.proto-engine-note b { color: var(--text-0); }

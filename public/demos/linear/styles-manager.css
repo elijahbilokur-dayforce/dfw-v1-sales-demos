@@ -1,0 +1,594 @@
+/* =====================================================================
+   FLEX WORK V1 · styles-manager.css
+   ---------------------------------------------------------------------
+   Manager role → Dashboard page. Scoped under .proto-app like every
+   other page sheet. V1 tokens only (vendor/v1-tokens.css).
+   ===================================================================== */
+
+.proto-app .mgr-dash { padding: 4px 8px 0; container-type: inline-size; }
+
+/* ---------- Header: date · greeting · CTA ---------------------------- */
+.proto-app .mgr-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: var(--space-5);
+}
+.proto-app .mgr-head-text { flex: 1 1 auto; min-width: 0; }
+.proto-app .mgr-date {
+  margin: 0 2px var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--grayscale-1);
+}
+.proto-app .mgr-hi {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--text-0);
+}
+.proto-app .mgr-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-1);
+}
+.proto-app .mgr-cta {
+  flex: 0 0 auto;
+  margin-top: 64px; /* aligns the CTA with the greeting row, per spec */
+  height: 48px;
+  padding: 0 36px;
+  font-size: 16px;
+}
+
+/* ---------- Two-column grid: content well + calendar rail ------------ */
+.proto-app .mgr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: var(--space-5);
+  align-items: start;
+}
+.proto-app .mgr-col-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+/* Container-driven responsiveness: the page responds to the CONTENT
+   AREA's width (sidebar state, presenter notes panel and window size all
+   included), not the viewport. Keep the calendar in its right-hand rail
+   beside bookings + recent activity for as long as it fits; slim the
+   rail first, then stack — bookings, Recent Activity, Calendar last
+   (DOM order) — in a single column, guaranteed below 500px. */
+@container (max-width: 1100px) {
+  .proto-app .mgr-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@container (max-width: 760px) {
+  .proto-app .mgr-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 600px) {
+  .proto-app .mgr-head { flex-direction: column; gap: var(--space-4); }
+  .proto-app .mgr-cta { margin-top: 0; }
+}
+/* Genuinely narrow content well — tighten type, cards and the calendar,
+   and stretch the CTA into a full-width tap target so it never clips. */
+@container (max-width: 500px) {
+  .proto-app .mgr-hi { font-size: 32px; }
+  .proto-app .mgr-cta { align-self: stretch; height: 44px; padding: 0 24px; font-size: 15px; }
+  .proto-app .mgr-head .ldemo-approve { align-self: stretch; margin-right: 0; }
+  .proto-app .mgr-card { padding: 20px 16px 24px; }
+  .proto-app .mgr-card-body { padding: 0 4px; }
+  .proto-app .mgr-booking { flex-wrap: wrap; padding: 14px 16px; }
+  .proto-app .mgr-act { gap: 12px; }
+  .proto-app .mgr-cal-day { width: 30px; height: 30px; font-size: 13px; }
+}
+
+/* ---------- Cards ----------------------------------------------------- */
+.proto-app .mgr-card { padding: 24px 24px 28px; }
+.proto-app .mgr-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--space-4);
+}
+.proto-app .mgr-card-ico { font-size: 20px; color: var(--text-0); }
+.proto-app .mgr-card-ico .proto-fa { font-size: 20px; }
+.proto-app .mgr-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--text-0);
+}
+.proto-app .mgr-card-body { padding: 0 12px; }
+
+/* ---------- Bookings card --------------------------------------------- */
+.proto-app .mgr-booking {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 8px 0;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--border-0);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms, background-color 150ms;
+}
+.proto-app .mgr-booking:hover { border-color: var(--grayscale-3); background: var(--background-1); }
+.proto-app .mgr-booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.proto-app .mgr-booking-where {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  color: var(--text-0);
+}
+.proto-app .mgr-booking-when {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-1);
+}
+.proto-app .mgr-fill {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+}
+.proto-app .mgr-fill--fulfilled { background: var(--success-bg); color: var(--success-0); }
+.proto-app .mgr-fill--partial { background: var(--warning-bg); color: var(--warning-1); }
+.proto-app .mgr-fill--unfulfilled { background: var(--error-2); color: var(--error-1); }
+
+/* ---------- Recent Activity ------------------------------------------- */
+.proto-app .mgr-act {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--grayscale-6);
+}
+.proto-app .mgr-act:first-child { border-top: 0; padding-top: 8px; }
+.proto-app .mgr-act-bubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.proto-app .mgr-act-bubble .proto-fa { font-size: 18px; }
+.proto-app .mgr-act-bubble--job { background: var(--primary-1); color: var(--primary-0); }
+.proto-app .mgr-act-bubble--worker { background: var(--grayscale-4); color: var(--grayscale-2); }
+.proto-app .mgr-act-bubble--worker .proto-fa { font-size: 20px; }
+.proto-app .mgr-act-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.proto-app .mgr-act-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-0);
+}
+.proto-app .mgr-act-time {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--grayscale-1);
+}
+
+/* ---------- Calendar --------------------------------------------------- */
+.proto-app .mgr-cal-body { padding: 4px 6px 0; }
+.proto-app .mgr-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+.proto-app .mgr-cal-month {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+  color: var(--text-0);
+}
+.proto-app .mgr-cal-arrow {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--grayscale-0);
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.proto-app .mgr-cal-arrow:hover { background: var(--grayscale-4); }
+.proto-app .mgr-cal-arrow .proto-fa { font-size: 14px; }
+.proto-app .mgr-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  row-gap: 8px;
+}
+.proto-app .mgr-cal-grid--head { margin-bottom: 10px; }
+.proto-app .mgr-cal-dow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--grayscale-1);
+}
+.proto-app .mgr-cal-day {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-0);
+}
+.proto-app .mgr-cal-day.is-out { color: var(--grayscale-3); }
+.proto-app .mgr-cal-day.is-fulfilled { background: var(--success-0); color: #fff; }
+.proto-app .mgr-cal-day.is-partial { background: var(--warning-1); color: #fff; }
+.proto-app .mgr-cal-day.is-unfulfilled { background: var(--error-1); color: #fff; }
+.proto-app .mgr-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 18px;
+  padding-top: 4px;
+}
+.proto-app .mgr-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-1);
+}
+.proto-app .mgr-leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.proto-app .mgr-leg-dot--fulfilled { background: var(--success-0); }
+.proto-app .mgr-leg-dot--partial { background: var(--warning-0); }
+.proto-app .mgr-leg-dot--unfulfilled { background: var(--error-1); }
+
+/* =====================================================================
+   My Staffing (Manager → My Staffing) — Past / Active / Future booking
+   list. A single white card with a centered tab bar over the booking
+   window; empty windows show a centered empty state.
+   ===================================================================== */
+.proto-app .ms-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.proto-app .ms-card-head {
+  border-bottom: 1px solid var(--border-0);
+  padding: 0 24px;
+}
+.proto-app .ms-tabs {
+  display: flex;
+  justify-content: flex-start;
+  gap: 56px;
+}
+.proto-app .ms-tab {
+  position: relative;
+  padding: 22px 4px 18px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--grayscale-1);
+  transition: color 150ms;
+}
+.proto-app .ms-tab:hover { color: var(--text-0); }
+.proto-app .ms-tab.active {
+  color: var(--text-0);
+  font-weight: 700;
+}
+.proto-app .ms-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--text-0);
+  border-radius: 2px;
+}
+.proto-app .ms-card-body {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+.proto-app .ms-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.proto-app .ms-empty-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+}
+.proto-app .ms-list {
+  width: 100%;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+/* =====================================================================
+   Managers (Manager → Managers) — Active / Pending / Archived roster,
+   reusing the My Staffing tabbed card. An "Add manager" primary pill
+   sits at the top-right of the card, between the tab bar and the
+   centered empty state. Empty in this build, matching the screenshot.
+   ===================================================================== */
+.proto-app .mn-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 24px 0;
+}
+.proto-app .mn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+.proto-app .mn-add .proto-fa { font-size: 18px; }
+/* Pull the empty state up so it centers in the area below the action
+   row, not the whole card (the action row already eats 68px of height). */
+.proto-app .mn-card-body { min-height: 560px; padding-top: 8px; }
+
+
+/* =====================================================================
+   My Team (Manager → My Team) — a roster section card with a header
+   action row (Add to My Team + export) over a centered empty state,
+   followed by a Recent Activity section card. Reuses the shared card +
+   button vocabulary; both cards start empty in this build.
+   ===================================================================== */
+.proto-app .mt-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: 4px 8px 0;
+}
+
+/* Section cards — the canonical Flex Work V1 Section (mirrors .cli-section /
+   .fw-section): white card, 1px #eeeeee, 8px radius, a 60px header with a
+   24px icon + 20px Gilroy title + right-aligned actions over a hairline
+   divider, identical to Clients / Jobs / Timesheets / Company. */
+.proto-app .mt-section {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+.proto-app .mt-section__header {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 60px;
+  padding: 14px 30px;
+  border-bottom: 1px solid #eeeeee;
+}
+.proto-app .mt-section__icon {
+  width: 24px; height: 24px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proto-app .mt-section__icon .proto-fa { font-size: 22px; color: #202020; }
+.proto-app .mt-section__title {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.1px; color: #1f1f1f;
+}
+.proto-app .mt-section__actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.proto-app .mt-section__icon-btn {
+  width: 30px; height: 30px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: 4px;
+  color: #737373; cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+.proto-app .mt-section__icon-btn:hover { background: #eeeeee; color: var(--text-0); }
+.proto-app .mt-section__icon-btn .proto-fa { font-size: 18px; }
+.proto-app .mt-section__body { padding: 0; }
+
+/* Card bodies — centered empty wells, mirroring .dsh-board--empty. */
+.proto-app .mt-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+.proto-app .mt-well--activity { min-height: 300px; }
+
+/* The team empty state stacks a secondary action below the .dsh-empty
+   copy; tighten the gap so the button sits with the copy, not 40px off. */
+.proto-app .mt-empty { gap: 22px; }
+.proto-app .mt-empty-btn { margin-top: 2px; }
+
+@media (max-width: 640px) {
+  .proto-app .mt-section__header { padding: 14px 16px; flex-wrap: wrap; }
+}
+
+/* =====================================================================
+   Accreditations (Manager → Accreditations) — a single Section card with
+   the Award icon + title and an Add accreditations pill in the header,
+   over a tall centered two-line empty state. Reuses the .mt-section
+   card + header vocabulary; empty in this build, matching the screenshot.
+   ===================================================================== */
+.proto-app .acc-page { padding: 4px 8px 0; }
+.proto-app .acc-well {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 720px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.proto-app .acc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.proto-app .acc-empty-line {
+  margin: 0;
+  max-width: 760px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-1);
+}
+
+/* =====================================================================
+   Payment (Manager → Payment) — two stacked Section cards: Credit Cards
+   (Add Card pill + centered "Please add a card" empty state) and Dayforce
+   Flex Work Credits (a left-aligned contact prompt). Reuses the
+   .mt-section card + header vocabulary. Empty in this build.
+   ===================================================================== */
+.proto-app .pay-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: 4px 8px 0;
+}
+.proto-app .pay-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 32px 24px;
+}
+.proto-app .pay-empty-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+}
+.proto-app .pay-credits-text {
+  margin: 0;
+  padding: 36px 30px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-1);
+}
+
+/* =====================================================================
+   Feedback (Manager → Feedback) — a Section card with a labelled free-
+   text area and a right-aligned Send pill that stays disabled until the
+   field has content. Reuses the .mt-section card + header vocabulary
+   plus the V1 input + primary button.
+   ===================================================================== */
+.proto-app .fb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 30px 32px;
+}
+.proto-app .fb-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  color: var(--grayscale-1);
+}
+.proto-app .fb-input {
+  width: 100%;
+  min-height: 320px;
+  padding: 16px 18px;
+  background: var(--background-1);
+  border: 1px solid var(--border-0);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-0);
+  resize: vertical;
+  transition: border-color 150ms, background-color 150ms;
+}
+.proto-app .fb-input:hover { border-color: var(--grayscale-3); }
+.proto-app .fb-input:focus {
+  outline: none;
+  border-color: var(--primary-0);
+  background: #fff;
+}
+.proto-app .fb-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.proto-app .fb-send {
+  min-width: 160px;
+  height: 48px;
+  font-size: 16px;
+}
+.proto-app .fb-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================================================
+   Refer a Friend (Manager → Refer a Friend) — a Section card with the
+   referral pitch, a read-only code field and a Copy button. Reuses the
+   .mt-section card + header vocabulary plus the V1 input + primary pill.
+   ===================================================================== */
+.proto-app .rf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 30px 32px;
+}
+.proto-app .rf-pitch {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text-0);
+}
+.proto-app .rf-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+.proto-app .rf-code {
+  width: 220px;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--background-1);
+  border: 1px solid var(--border-0);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-0);
+}
+.proto-app .rf-code:focus { outline: none; border-color: var(--primary-0); background: #fff; }
+.proto-app .rf-copy {
+  min-width: 180px;
+  height: 48px;
+  font-size: 16px;
+}

@@ -1,0 +1,150 @@
+/* =====================================================================
+   Flex Work V1 — Table filters (global)
+   ---------------------------------------------------------------------
+   The interactive filter popover + active-pill treatment shared by every
+   value-filter pill in the app (.cli-pill / .wf-chip / .inv-pill /
+   .jobs-filter). Wired by filters.js; rebuilt 1:1 from the V1 product
+   filter screenshots — a white rounded popover with an up-arrow, a Gilroy
+   title, square checkbox rows, a hairline divider and a centered light-
+   blue "Update" pill button; the applied pill becomes the sky-blue chip
+   with a white × clear badge.
+
+   The popover element carries the `proto-app` class but lives on <body>
+   (so it survives app re-renders), so its rules are written un-scoped.
+   ===================================================================== */
+
+/* ============================ POPOVER ================================ */
+.fw-filter-pop {
+  position: fixed;
+  z-index: 1200;
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: 268px;
+  background: #fff;
+  border: 1px solid var(--border-0);
+  border-radius: 5px;
+  box-shadow: var(--shadow-pop);
+  padding: 18px;
+  font-family: var(--font-body);
+}
+.fw-filter-pop[hidden] { display: none; }
+
+/* up-pointing arrow connecting to the pill */
+.fw-filter-pop__arrow {
+  position: absolute;
+  top: -7px;
+  width: 13px; height: 13px;
+  background: #fff;
+  border-left: 1px solid var(--border-0);
+  border-top: 1px solid var(--border-0);
+  transform: rotate(45deg);
+}
+
+.fw-filter-pop__title {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+  color: var(--text-0);
+  margin-bottom: 14px;
+}
+
+/* ---- Checkbox rows --------------------------------------------------- */
+.fw-filter-pop__list { display: flex; flex-direction: column; gap: 12px; }
+.fw-filter-opt {
+  display: flex; align-items: center; gap: 11px;
+  cursor: pointer; user-select: none;
+  margin: 0;
+}
+.fw-filter-cb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px; height: 18px;
+  border: 1.5px solid #c4c9d0;
+  border-radius: 5px;
+  background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color 120ms, background-color 120ms;
+}
+.fw-filter-cb input {
+  position: absolute; inset: 0; margin: 0;
+  opacity: 0; cursor: pointer;
+}
+.fw-filter-cb__check {
+  font-size: 10px;
+  color: var(--primary-0);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 120ms, transform 120ms;
+}
+.fw-filter-cb.is-checked { border-color: #9aa3ad; }
+.fw-filter-cb.is-checked .fw-filter-cb__check { opacity: 1; transform: scale(1); }
+.fw-filter-opt:hover .fw-filter-cb { border-color: var(--primary-0); }
+
+.fw-filter-opt__label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-0);
+}
+
+/* ---- Divider + footer ------------------------------------------------ */
+.fw-filter-pop__divider {
+  height: 1px; background: var(--border-0);
+  margin: 14px -18px 12px;
+}
+.fw-filter-pop__foot { display: flex; justify-content: center; }
+.fw-filter-update {
+  border: 0; cursor: pointer;
+  background: var(--primary-1);
+  color: var(--primary-0);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 13px; line-height: 1;
+  padding: 9px 22px;
+  border-radius: 100px;
+  transition: background-color 130ms;
+}
+.fw-filter-update:hover { background: #dbe7fb; }
+.fw-filter-update:active { background: #cdddf8; }
+
+/* ============================ ACTIVE PILL ============================ */
+/* The applied filter chip — sky-blue fill, white bold label, white ×
+   clear badge. Overrides the idle pill fill of each pill family. */
+.proto-app .cli-pill.is-filter-active,
+.proto-app .wf-chip.is-filter-active,
+.proto-app .inv-pill.is-filter-active,
+.proto-app .jobs-filter.is-filter-active {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--filter-active);
+  color: #fff;
+  border-radius: 6px;
+  padding-top: 7px; padding-bottom: 7px;
+  padding-left: 12px; padding-right: 7px;
+  transition: background-color 130ms;
+}
+.proto-app .cli-pill.is-filter-active:hover,
+.proto-app .wf-chip.is-filter-active:hover,
+.proto-app .inv-pill.is-filter-active:hover,
+.proto-app .jobs-filter.is-filter-active:hover {
+  background: var(--filter-active-2);
+}
+.fw-filter-chip-label { color: #fff; line-height: 1; }
+.fw-filter-clear {
+  flex: 0 0 auto;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.fw-filter-clear .proto-fa {
+  font-size: 9px;
+  color: var(--filter-active);
+}
+.proto-app .is-filter-active:hover .fw-filter-clear .proto-fa { color: var(--filter-active-2); }
+
+@media (max-width: 480px) {
+  .fw-filter-pop { min-width: 0; max-width: calc(100vw - 24px); }
+}

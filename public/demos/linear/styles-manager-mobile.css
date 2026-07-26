@@ -1,0 +1,177 @@
+/* =====================================================================
+   Manager (Mobile) preview — in-frame styles.  (v1.20)
+   ---------------------------------------------------------------------
+   The side panel + dock chrome reuse the Worker preview's .wm-stage /
+   .wm-dock-* classes (styles-worker.css); everything here styles ONLY
+   the app surface inside the iPhone frame, 1:1 to the manager mobile
+   design: wordmark header, Dashboard/Calendar tabs, greeting, the
+   light-blue booking pill, and the Recent Activity feed. Colors lean
+   on the V1 tokens (Dayforce Blue family); type is the iOS system
+   stack, matching the native app the design depicts.
+   ===================================================================== */
+
+.mm-scope .mm-app {
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #fff;
+  color: #1b1b1b;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* Leave room for the iOS status bar / dynamic island */
+  padding-top: 54px;
+}
+
+/* Header — menu · dayforce Flex Work wordmark · chat */
+.mm-scope .mm-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 20px;
+}
+.mm-scope .mm-header-btn {
+  background: none;
+  border: 0;
+  padding: 6px;
+  margin: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mm-scope .mm-wordmark { height: 21px; display: block; }
+
+/* Dashboard / Calendar tabs — active gets a thick black bar over the
+   full-width hairline. */
+.mm-scope .mm-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  box-shadow: inset 0 -1px 0 #e7e7e7;
+}
+.mm-scope .mm-tab {
+  flex: 1;
+  position: relative;
+  background: none;
+  border: 0;
+  height: 41px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #9e9e9e;
+  cursor: pointer;
+}
+.mm-scope .mm-tab.is-active { color: #1a1a1a; }
+.mm-scope .mm-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2.5px;
+  background: #1a1a1a;
+}
+
+/* Scrollable page body */
+.mm-scope .mm-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 44px;
+}
+.mm-scope .mm-hi {
+  margin: 26px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #111;
+}
+.mm-scope .mm-welcome {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #242424;
+}
+
+/* Create a new booking — light-blue pill (V1 secondary button family) */
+.mm-scope .mm-cta {
+  margin-top: 22px;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary-1, #eaf1fd);
+  color: var(--primary-0, #3067db);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mm-scope .mm-cta:active { background: #dde9fb; }
+
+/* Recent Activity feed */
+.mm-scope .mm-sec-title {
+  margin: 34px 0 0;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #111;
+}
+.mm-scope .mm-act {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 22px;
+}
+.mm-scope .mm-act-ico {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+.mm-scope .mm-act-ico--worker {
+  background: #ececec;
+  color: #b3b3b3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+.mm-scope .mm-act-body { min-width: 0; }
+.mm-scope .mm-act-text {
+  font-size: 15px;
+  line-height: 1.32;
+  letter-spacing: -0.1px;
+  color: #1b1b1b;
+  text-wrap: pretty;
+}
+.mm-scope .mm-act-time {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #9b9b9b;
+}
+
+/* In-frame snackbar for inert chrome (menu, chat, Calendar, CTA) */
+.mm-scope .mm-toast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 58px;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(28, 32, 38, 0.94);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  padding: 11px 16px;
+  border-radius: 999px;
+  z-index: 40;
+  animation: mm-toast-in 160ms ease-out;
+}
+@keyframes mm-toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

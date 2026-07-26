@@ -1,0 +1,309 @@
+/* =====================================================================
+   Flex Work V1 — Jobs  (IA version: V1)
+   ---------------------------------------------------------------------
+   Past / Active / Future list tables, the Calendar month grid, and the
+   "Jobs Requiring Attention" table. Rebuilt 1:1 from the supplied
+   screenshots on the Flex Work V1 design system (Gilroy + Helvetica,
+   Dayforce Blue, cool-gray neutrals). Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Tabs (Flex Work V1 DS) ----------------------------------- */
+/* DS spec: 60px tall, Helvetica, active tab bold with an underline
+   indicator. Each tab is a centered cell (symmetric horizontal padding)
+   so the label sits horizontally + vertically centered over its rail. */
+.jobs-tabs {
+  display: flex; align-items: stretch;
+  border-bottom: 1px solid var(--border-0);
+  margin: 4px 0 28px;
+}
+.jobs-tab {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 60px; padding: 0 22px;
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 16px; line-height: 1; letter-spacing: 0.1px;
+  color: #707070;
+  transition: color .12s ease;
+}
+.jobs-tab:hover { color: #202020; }
+.jobs-tab--right { margin-left: auto; }
+.jobs-tab.active { color: #202020; font-weight: 700; }
+.jobs-tab.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 3px; background: #202020; border-radius: 2px;
+}
+
+/* =====================================================================
+   List view (Past / Active / Future) — DS Section + Table treatment.
+   Matches Clients / Leads / Agencies: a white card with a 60px icon +
+   title header and hairline divider, wrapping a dense fw-table (14px
+   #908f8f headers, #f9f9f9 zebra, #ebf8ff hover) and a pager footer.
+   ===================================================================== */
+
+/* ---------- Section (card) ------------------------------------------- */
+.jobs-section {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+.jobs-section__header {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 60px;
+  padding: 14px 30px;
+  border-bottom: 1px solid #eeeeee;
+}
+.jobs-section__icon { width: 24px; height: 24px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+.jobs-section__icon .proto-fa { font-size: 22px; color: #202020; }
+.jobs-section__title {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.1px; color: #1f1f1f;
+}
+.jobs-section__body { padding: 0 0 4px; display: block; }
+/* Calendar body — pad the month grid inside the section card */
+.jobs-section__body--cal { padding: 8px 30px 24px; }
+
+/* Tabbed header — the Past / Active / Future · Calendar tab bar acts as
+   the section header; its own bottom border is the header/body divider. */
+.jobs-section__header--tabs { display: block; min-height: 0; padding: 0; border-bottom: 0; }
+.jobs-section__header--tabs .jobs-tabs { margin: 0; padding: 0 2px; }
+
+/* ---------- Search field (production: plain icon, no boxed button) --- */
+.jobs-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 248px; max-width: calc(100% - 48px); height: 40px; box-sizing: border-box;
+  margin: 20px 30px 0;
+  padding: 8px 10px;
+  border: 1px solid #EEEEEE; border-radius: 4px;
+  background: #F9F9F9;
+}
+.jobs-search__input {
+  flex: 1 1 auto; min-width: 0;
+  border: 0; outline: 0; background: transparent;
+  padding: 0;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--text-0);
+}
+.jobs-search__input::placeholder { color: #908f8f; }
+.jobs-search__btn {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  border: 0; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.jobs-search__btn .proto-ico { width: 24px; height: 24px; }
+.jobs-search__btn .proto-fa { font-size: 24px; color: #737373; transition: color 120ms; }
+.jobs-search__btn:hover .proto-fa { color: var(--text-0); }
+
+/* ---------- Filter pills (DS .agl-pill / .cli-pill) ------------------ */
+.jobs-filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 30px 4px; }
+.jobs-filter {
+  box-sizing: border-box; height: 30px; cursor: pointer;
+  border: 0; background: #EEEEEE; color: #202020;
+  font-family: var(--font-body); font-weight: 700; font-size: 12px; line-height: 1;
+  padding: 8px 10px; border-radius: 4px; white-space: nowrap;
+  transition: color 150ms, background-color 150ms;
+}
+
+/* ---------- Job list table (DS fw-table) ----------------------------- */
+.jobs-table-wrap { margin: 0 30px; padding: 12px 0 4px; overflow-x: auto; }
+.jobs-table { width: 100%; border-collapse: collapse; table-layout: auto; }
+
+.jobs-table thead th {
+  text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f; background: #fff;
+  padding: 12px 16px; border-bottom: 1px solid #eeeeee; white-space: nowrap; user-select: none;
+}
+.jobs-table thead th:first-child { padding-left: 24px; }
+.jobs-table thead th:last-child { padding-right: 24px; }
+.jobs-table th .fw-th { display: flex; align-items: center; gap: 10px; }
+.jobs-table th .fw-th-label { white-space: nowrap; }
+.jobs-table th .fw-sort { margin-left: auto; color: #bcbbbc; font-size: 14px; }
+.jobs-table th .fw-sort.is-on { color: var(--primary-0); }
+.jobs-table th.is-sortable { cursor: pointer; }
+.jobs-table th.is-sortable:hover { background: #f9f9f9; }
+
+.jobs-c-marker { width: 44px; }
+.jobs-c-unit   { min-width: 280px; }
+.jobs-c-alt    { min-width: 180px; }
+.jobs-c-date   { min-width: 170px; }
+.jobs-c-start  { min-width: 110px; }
+.jobs-c-loc    { min-width: 300px; }
+.jobs-c-fill   { min-width: 140px; }
+.jobs-c-pos    { width: 96px; }
+
+.jobs-table tbody td {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #1f1f1f;
+  padding: 15px 16px; border-bottom: 1px solid #eeeeee; vertical-align: middle; white-space: nowrap;
+}
+.jobs-table tbody td:first-child { padding-left: 24px; }
+.jobs-table tbody td:last-child { padding-right: 24px; }
+.jobs-table tbody tr:last-child td { border-bottom: 0; }
+.jobs-table tbody tr.jobs-row { cursor: pointer; }
+.jobs-table tbody tr.jobs-row.is-even td { background: #f9f9f9; }
+.jobs-table tbody tr.jobs-row:hover td { background: #f2f2f2; }
+.jobs-cell-unit { display: inline-flex; align-items: center; gap: 10px; }
+
+/* ---------- Expandable shift breakdown (child rows) ------------------ */
+/* A multi-day booking's + marker toggles a set of per-day child rows.
+   Children are blank in the leading identity columns, with a tree
+   connector drawn in the marker cell to signal nesting. */
+.jobs-child-row td { background: #ffffff !important; }
+.jobs-child-row { cursor: default; }
+.jobs-child-row:hover td { background: #f9f9f9 !important; }
+.jobs-child-row .jobs-c-alt,
+.jobs-child-row .jobs-c-date,
+.jobs-child-row .jobs-att-c-date { color: #5a5a5a; }
+
+/* marker column — expand (+) / recurring (pause) */
+.jobs-expand {
+  width: 22px; height: 22px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #a1a1a1; border-radius: 4px;
+}
+.jobs-expand:hover { background: #eaeaea; color: #686868; }
+.jobs-expand.is-open { color: #686868; }
+.jobs-expand .proto-fa { font-size: 15px; }
+.jobs-recurring { color: var(--primary-0); display: inline-flex; }
+.jobs-recurring .proto-fa { font-size: 16px; }
+
+/* Multi badge */
+.jobs-multi {
+  display: inline-flex; align-items: center;
+  margin-left: 8px; padding: 2px 9px; border-radius: 100px;
+  background: #4ba3e3; color: #fff;
+  font-family: var(--font-body); font-size: 11px; line-height: 1.4; vertical-align: middle;
+}
+.jobs-datecell { display: inline-flex; align-items: center; white-space: nowrap; }
+
+/* Fulfilled badges */
+.jobs-fill { display: inline-flex; gap: 6px; }
+.jobs-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; padding: 4px 8px; border-radius: 4px;
+  font-family: var(--font-body); font-weight: 700; font-size: 13px; line-height: 1;
+}
+.jobs-badge--green  { background: #d9f7e6; color: #16794a; }
+.jobs-badge--gray   { background: #efefef; color: #727272; }
+.jobs-badge--red    { background: #fde2e2; color: #d23b3b; }
+.jobs-badge--yellow { background: #fbf0cf; color: #97791a; }
+.jobs-badge--orange { background: #fde3d0; color: #cf741d; }
+
+/* Source mark (Dayforce Flex Work) */
+.jobs-src {
+  display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1;
+}
+.jobs-src-1 { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 11px; color: var(--primary-0); letter-spacing: -0.2px; }
+.jobs-src-2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 8.5px; color: #343434; letter-spacing: 0.1px; margin-top: 1px; }
+
+/* ---------- Pager footer (DS fw-table__footer) ----------------------- */
+.jobs-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px 20px;
+  padding: 14px 30px; margin-top: 4px;
+  background: #fff; border-top: 1px solid #eeeeee;
+}
+
+/* ---------- Calendar -------------------------------------------------- */
+.jobs-cal-nav {
+  display: flex; align-items: center; justify-content: center; gap: 36px;
+  margin: 8px 0 26px;
+}
+.jobs-cal-nav__btn {
+  width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #343434;
+}
+.jobs-cal-nav__btn:hover { background: var(--grayscale-4); }
+.jobs-cal-nav__btn .proto-fa { font-size: 20px; }
+.jobs-cal-nav__title {
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 16px;
+  color: #282828; letter-spacing: -0.1px; min-width: 160px; text-align: center;
+}
+
+.jobs-cal {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--border-0); border-left: 1px solid var(--border-0);
+  background: #fff;
+}
+.jobs-cal-dow {
+  border-right: 1px solid var(--border-0); border-bottom: 1px solid var(--border-0);
+  text-align: center; padding: 16px 8px;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 17px; color: #282828;
+}
+.jobs-cal-cell {
+  position: relative; min-height: 188px;
+  border-right: 1px solid var(--border-0); border-bottom: 1px solid var(--border-0);
+  padding: 12px 12px 14px;
+}
+.jobs-cal-cell.is-empty { background: #fcfcfd; }
+.jobs-cal-date {
+  position: absolute; top: 10px; right: 12px;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 16px; color: #282828;
+}
+.jobs-cal-date.is-today {
+  top: 6px; right: 8px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary-0); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.jobs-cal-entries { display: flex; flex-direction: column; gap: 10px; margin-top: 34px; }
+.jobs-cal-entry { display: flex; align-items: center; gap: 8px; }
+.jobs-cal-bar { flex: 0 0 auto; width: 4px; height: 16px; border-radius: 2px; }
+.jobs-cal-bar--unfulfilled { background: #e34935; }
+.jobs-cal-bar--part        { background: #f0962a; }
+.jobs-cal-bar--filled      { background: #34c77b; }
+.jobs-cal-label { flex: 1 1 auto; font-size: 14px; color: #545454; white-space: nowrap; }
+.jobs-cal-count { font-size: 14px; color: #282828; font-weight: 500; white-space: nowrap; }
+.jobs-cal-person { flex: 0 0 auto; color: #b0b0b0; display: inline-flex; }
+.jobs-cal-person .proto-fa { font-size: 13px; }
+
+/* ---------- Attention Required (reuses .jobs-section + .jobs-table) --- */
+/* Header uses the standard .jobs-section__header treatment (60px, 24px
+   icon, 20px Gilroy title, hairline divider) shared with the other pages. */
+
+/* Inherits the standard .jobs-table treatment (14px header/body, hairline
+   dividers). Only structural overrides live here: zebra on attention rows,
+   the wrapping Shifts header, the spacer that pushes the action menu right,
+   and the column widths. */
+.jobs-att-table tbody tr.jobs-att-row[data-jobopen] { cursor: pointer; }
+.jobs-att-table tbody tr.jobs-att-row.is-even td { background: #f9f9f9; }
+.jobs-att-table tbody tr.jobs-att-row:hover td { background: #f2f2f2; }
+
+/* Columns */
+.jobs-att-c-marker   { width: 44px; }
+.jobs-att-c-client   { min-width: 280px; }
+.jobs-att-c-date     { min-width: 170px; }
+.jobs-att-c-shifts   { width: 150px; white-space: normal; }
+.jobs-att-table th.jobs-att-c-shifts .fw-th,
+.jobs-att-table th.jobs-att-c-shifts .fw-th-label { white-space: normal; }
+.jobs-att-c-approver { width: 100px; }
+.jobs-att-c-status   { width: 160px; }
+.jobs-att-c-spacer   { width: 100%; }            /* absorbs slack, pushes menu right */
+.jobs-att-c-menu     { width: 56px; text-align: right; }
+.jobs-att-status     { color: #727272; }
+
+.jobs-att-menu {
+  border: 0; background: transparent; cursor: pointer; color: #a1a1a1;
+  width: 30px; height: 30px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+}
+.jobs-att-menu:hover { background: var(--grayscale-4); color: #686868; }
+.jobs-att-menu .proto-fa { font-size: 16px; }
+
+@media (max-width: 768px) {
+  .jobs-tabs { gap: 20px; }
+  .jobs-section__header { padding: 14px 16px; }
+  .jobs-section__header--tabs { padding: 0; }
+  .jobs-section__header--tabs .jobs-tabs { padding-left: 0; padding-right: 0; }
+  .jobs-search { margin-left: 16px; margin-right: 16px; }
+  .jobs-filters { padding-left: 16px; padding-right: 16px; }
+  .jobs-table thead th:first-child, .jobs-table tbody td:first-child { padding-left: 16px; }
+  .jobs-table thead th:last-child, .jobs-table tbody td:last-child { padding-right: 16px; }
+  .jobs-table-wrap { margin-left: 16px; margin-right: 16px; }
+  .jobs-foot { padding-left: 16px; padding-right: 16px; }
+  .jobs-section__body--cal { padding-left: 16px; padding-right: 16px; }
+  .jobs-cal-cell { min-height: 120px; }
+}

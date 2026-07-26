@@ -1,0 +1,43 @@
+/* =====================================================================
+   FLEX WORK V1 · styles-agency-exports.css
+   ---------------------------------------------------------------------
+   Agency Member → Jobs → Exports. Leans on the shared card
+   (proto-acc-item / proto-acc-head), input (ctr-input / ctr-datewrap /
+   ctr-date-ico) and button (proto-btn) styles — only the page's static
+   header treatment, form layout and the gray date-field fill live here.
+   ===================================================================== */
+
+/* card header is static chrome here (not an accordion toggle) */
+.proto-app .aex-head { cursor: default; }
+.proto-app .aex-head:hover { background: transparent; }
+
+.proto-app .aex-body { border-top: 1px solid var(--border-0); padding: 28px 24px 32px; }
+
+.proto-app .aex-title {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 18px; line-height: 1.2; color: var(--text-0);
+  margin: 0 0 14px;
+}
+.proto-app .aex-desc {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  color: var(--text-0); margin: 0 0 26px;
+}
+
+/* Period Begins / Period Ends — two columns, stacking on mobile */
+.proto-app .aex-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 40px; max-width: 1080px; margin-bottom: 30px;
+}
+.proto-app .aex-label {
+  display: block; font-family: var(--font-body); font-size: 14px;
+  font-weight: 600; color: var(--grayscale-2); margin-bottom: 8px;
+}
+.proto-app .aex-datewrap { max-width: none; }
+/* gray field fill (same treatment as the Book Now gray inputs) */
+.proto-app .aex-grid .ctr-input { background: var(--grayscale-4); border-color: var(--border-0); }
+.proto-app .aex-grid .ctr-input:focus { background: #fff; }
+
+@media (max-width: 768px) {
+  .proto-app .aex-body { padding: 20px 16px 28px; }
+  .proto-app .aex-grid { grid-template-columns: 1fr; }
+}

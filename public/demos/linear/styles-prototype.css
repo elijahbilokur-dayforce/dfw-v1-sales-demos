@@ -1,0 +1,676 @@
+/* =====================================================================
+   Flex Work V1 — shared shell  (IA version: V1)
+   ---------------------------------------------------------------------
+   Rebuilt on the FLEX WORK V1 design system (Gilroy + Helvetica, Dayforce
+   Blue, FontAwesome 5 Solid, pill buttons, 24px cards, the legacy white
+   side-nav with the 4px blue active stripe) — NOT Everest. Tokens come
+   from vendor/v1-tokens.css. Never imported by the root V2 app. Scoped
+   under .proto-app.
+   ===================================================================== */
+
+html, body { margin: 0; padding: 0; }
+
+.proto-app {
+  --proto-topbar-h: 52px;
+  --proto-sidebar-w: 240px;
+  --proto-sidebar-collapsed-w: 54px;         /* DS collapsed rail width */
+  --proto-footer-h: 56px;                    /* fixed page footer height */
+  --proto-content-pad: 30px;                 /* universal content-well padding */
+  min-height: 100vh;
+  background: #f9f9f9;                       /* neutral gray canvas */
+  color: var(--text-0);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+
+  /* Aliases for the few Everest token names still referenced by inline
+     styles inside the page JS (render strings) — mapped to V1 values so
+     we don't have to touch the generated markup. */
+  --evr-spacing-md: 24px;
+  --evr-spacing-lg: 32px;
+  --evr-body2: 400 13px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --evr-content-primary-lowemp: var(--text-1);
+  --evr-interactive-primary-default: var(--primary-0);
+}
+.proto-app *, .proto-app *::before, .proto-app *::after { box-sizing: border-box; }
+
+/* FontAwesome glyph carrier — literal char inside, FA Solid webfont. */
+.proto-ico { display: inline-flex; align-items: center; justify-content: center; line-height: 0; width: 18px; height: 18px; flex: 0 0 auto; }
+.proto-fa {
+  font-family: "Font Awesome 5 Free"; font-weight: 900; font-style: normal;
+  line-height: 1; display: inline-block; font-size: inherit;
+  -webkit-font-smoothing: antialiased;
+}
+.proto-ico .proto-fa { font-size: 100%; }
+
+/* ---------- Top nav bar ------------------------------------------------ */
+.proto-topbar {
+  position: sticky; top: 0; z-index: 80;
+  height: auto;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 6px 8px;
+  background: #fff;
+  border-bottom: 1px solid #eeeeee;
+}
+.proto-topbar-brand { display: flex; align-items: center; height: 24px; padding: 0 4px; }
+.proto-topbar-brand img { height: 24px; width: auto; display: block; }
+/* Brand has two lockups: wide horizontal (desktop) and compact stacked
+   (tablet + mobile). One is shown per breakpoint; see media queries. */
+.proto-topbar-brand .proto-logo--v { display: none; }
+/* Hamburger — mobile-only off-canvas trigger (FA bars/times). Sits to the
+   left of the brand; hidden above the mobile breakpoint. */
+.proto-hamburger {
+  display: none;
+  width: 34px; height: 34px; flex: 0 0 auto;
+  align-items: center; justify-content: center;
+  border: 0; background: transparent; cursor: pointer;
+  border-radius: var(--radius-input);
+  color: var(--grayscale-2);
+}
+.proto-hamburger:hover { background: #f6f6f6; }
+.proto-hamburger .fas { font-size: 18px; line-height: 1; }
+.proto-topbar-spacer { flex: 1 1 auto; }
+.proto-topbar-actions { display: flex; align-items: center; gap: var(--space-2); }
+
+.proto-iconbtn {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; cursor: pointer;
+  border-radius: var(--radius-input);
+  color: var(--grayscale-2);
+  position: relative;
+}
+.proto-topbar-actions .proto-iconbtn:hover { background: transparent; color: inherit; }
+.proto-iconbtn .proto-fa { font-size: 18px; }
+.proto-bell-dot {
+  position: absolute; top: 7px; right: 8px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--error-0);
+  border: 2px solid #fff;
+}
+.proto-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 0; cursor: pointer;
+  background: var(--grayscale-2); color: #fff;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 12px; line-height: 1;
+  letter-spacing: 0.02em;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Body shell ------------------------------------------------- */
+.proto-body {
+  display: grid;
+  grid-template-columns: var(--proto-sidebar-w) 1fr;
+  align-items: start;
+}
+.proto-body.is-collapsed { grid-template-columns: var(--proto-sidebar-collapsed-w) 1fr; }
+
+/* Off-canvas drawer scrim — inert until the mobile drawer is open. */
+.proto-scrim { display: none; }
+
+/* ---------- Sidebar — Flex Work V1 Design System · "Sidebar · Admin" ---
+   Rebuilt 1:1 from the design-system Sidebar.html + components/_nav.css.
+   `.proto-sidebar` is the sticky shell (the grid cell); the DS `.nav-*`
+   classes carry the actual visual + interaction model: search pill, tab
+   rows with a reserved 4px left indicator, expandable sections with a
+   continuous blue bar, painted active stripe, hover stripe, and the
+   bottom Collapse rail. Icons render via the V1 proto-ico glyph system. */
+.proto-sidebar {
+  position: sticky; top: var(--proto-topbar-h);
+  align-self: start;
+  height: calc(100vh - var(--proto-topbar-h));
+  overflow: hidden;
+  background: #fff;
+  border-right: 1px solid #eeeeee;
+}
+.nav-sidebar {
+  width: var(--proto-sidebar-w);
+  height: 100%;
+  background: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: var(--font-body);
+}
+.nav-sidebar__top {
+  display: flex; flex-direction: column; gap: 4px; padding-top: 6px;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+}
+.nav-sidebar__bottom { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; padding: 8px 0; background: #fff; }
+.nav-sidebar__search-wrap { padding: 8px 6px 6px; }
+
+/* search — Sidebar · Search */
+.nav-search {
+  height: 36px; border-radius: 6px;
+  background: #f9f9f9; border: 1px solid #eeeeee;
+  display: flex; align-items: center; gap: 12px;
+  padding: 4px 10px; overflow: hidden;
+}
+.nav-search__icon { flex: 0 0 auto; display: flex; }
+.nav-search__icon .proto-fa { font-size: 15px; color: #908f8f; }
+.nav-search__input {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--text-0);
+}
+.nav-search__input::placeholder { color: #908f8f; }
+.nav-search__keys { display: flex; gap: 3px; flex: 0 0 auto; }
+.nav-search__key {
+  width: 16px; height: 16px; border-radius: 3px;
+  background: #fff; border: 1px solid #eeeeee;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #908f8f;
+}
+
+/* tab item — State=Default. A transparent 4px left border is reserved on
+   every tab (painted into the bg on active/hover) so content never shifts. */
+.nav-tab {
+  position: relative; display: flex; align-items: center;
+  width: var(--proto-sidebar-w); height: 40px;
+  padding: 8px 14px 8px 48px;
+  cursor: pointer; user-select: none; text-decoration: none;
+  background: transparent;
+  transition: background-color .12s ease;
+}
+.nav-tab__icon {
+  position: absolute; left: 16px; top: 0; height: 40px;
+  width: 16px; display: flex; align-items: center; justify-content: center;
+}
+.nav-tab__icon .proto-fa { font-size: 16px; color: #707070; }
+/* Everest masked SVG icon (Settings sub-nav only) — recolored via the
+   tab's content color so it follows the default/active treatment. */
+.nav-evr-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px;
+  color: #707070;
+}
+.nav-evr-ico svg { width: 20px; height: 20px; display: block; }
+.nav-tab__label {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #202020; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: opacity .15s ease;
+}
+.nav-tab__chevron {
+  position: absolute; left: 208px; top: 0; height: 40px;
+  width: 18px; display: flex; align-items: center; justify-content: center;
+  transition: transform .2s ease, opacity .15s ease;
+}
+.nav-tab__chevron .proto-fa { font-size: 12px; color: #707070; }
+
+/* Hover — subtle light-gray fill + 4px grey left indicator (not active/muted) */
+.nav-tab:hover:not(.active):not(.nav-tab--muted) {
+  background: linear-gradient(90deg, #bcbbbc 0, #bcbbbc 4px, #f9f9f9 4px, #f9f9f9 100%);
+}
+/* State=Active — painted 4px Dayforce-Blue stripe + blue content */
+.nav-tab.active {
+  background: linear-gradient(90deg, var(--primary-0) 0, var(--primary-0) 4px, #ebf8ff 4px, #ebf8ff 100%);
+}
+.nav-tab.active .nav-tab__icon .proto-fa,
+.nav-tab.active .nav-tab__label,
+.nav-tab.active .nav-tab__chevron .proto-fa { color: var(--primary-0); }
+.nav-tab.active .nav-evr-ico { color: var(--primary-0); }
+
+/* muted bottom rail (Collapse sidebar) */
+.nav-tab--muted .nav-tab__label,
+.nav-tab--muted .nav-tab__icon .proto-fa { color: #707070; }
+/* settings "Back to app" */
+.nav-tab--back { margin-bottom: 4px; }
+
+/* "New" pill (e.g. Settings → Pricing) */
+.nav-pill-new {
+  flex: 0 0 auto;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 10px; line-height: 1;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--teal-2); background: var(--teal-1);
+  border-radius: 100px; padding: 3px 7px;
+}
+
+/* ---------- Expandable sections (Clients / Workforce / Jobs / Agencies) */
+.nav-group { position: relative; }
+/* continuous 4px blue indicator spanning the expanded group — only when a child is active */
+.nav-group__bar { display: none; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary-0); z-index: 2; }
+.nav-group.has-active > .nav-group__bar { display: block; }
+/* expanded parent row: neutral light-gray fill + flipped chevron (not "active") */
+.nav-group.expanded > .nav-tab { background: #f1f1f1; }
+.nav-group.expanded > .nav-tab .nav-tab__chevron { transform: rotate(180deg); }
+/* active group (a child IS the current page): blue-50 field + blue-400 text +
+   the continuous 3px blue rail (the DS "active item" treatment, spanning the
+   whole open section). Overrides the neutral expanded fill above. */
+.nav-group.has-active > .nav-tab { background: #ebf8ff; }
+.nav-group.has-active > .nav-tab:hover { background: #dcf0fb; }
+.nav-group.has-active > .nav-tab .nav-tab__icon .proto-fa,
+.nav-group.has-active > .nav-tab .nav-tab__label,
+.nav-group.has-active > .nav-tab .nav-tab__chevron .proto-fa { color: var(--primary-0); }
+.nav-group.has-active > .nav-subitems { background: #ebf8ff; }
+.nav-group.has-active .nav-subtab:hover:not(.active) { background: #dcf0fb; }
+/* active group (a child is selected): parent goes blue, no gray fill */
+.nav-group.has-active > .nav-tab { background: transparent; }
+.nav-group.has-active > .nav-tab .nav-tab__icon .proto-fa,
+.nav-group.has-active > .nav-tab .nav-tab__label,
+.nav-group.has-active > .nav-tab .nav-tab__chevron .proto-fa { color: var(--primary-0); }
+/* collapsible child container */
+.nav-subitems { overflow: hidden; max-height: 0; transition: max-height .25s ease; }
+.nav-group.expanded > .nav-subitems { max-height: 480px; }
+/* child link — indented to align with parent label, no icon */
+.nav-subtab {
+  position: relative; display: flex; align-items: center;
+  width: var(--proto-sidebar-w); height: 40px; padding: 8px 14px 8px 48px;
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #202020; text-decoration: none; cursor: pointer; box-sizing: border-box;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: opacity .15s ease;
+}
+.nav-subtab:hover { background: #f9f9f9; }
+.nav-subtab.active { background: #ebf8ff; color: var(--primary-0); }
+
+/* section header (Settings sub-nav groups) — Sidebar · Section */
+.nav-section { display: flex; align-items: center; height: 24px; padding: 4px 16px; margin-top: 8px; }
+.nav-section__label { font-family: var(--font-body); font-size: 12px; line-height: 1; color: #908f8f; }
+
+/* ---------- Collapsed icon-rail state ---------------------------------
+   The grid cell shrinks to the rail width and `.proto-sidebar` clips the
+   overflow, so every icon stays pinned at left:16 (no horizontal shift)
+   while labels, chevrons, pills, section heads and sub-items fade out. */
+.is-collapsed .nav-tab__label,
+.is-collapsed .nav-tab__chevron,
+.is-collapsed .nav-pill-new,
+.is-collapsed .nav-section,
+.is-collapsed .nav-subtab { opacity: 0; pointer-events: none; }
+.is-collapsed .nav-group .nav-subitems { max-height: 0 !important; }
+.is-collapsed .nav-search { width: 40px; padding: 4px; justify-content: center; }
+.is-collapsed .nav-search__input,
+.is-collapsed .nav-search__keys { display: none; }
+.is-collapsed .nav-tab--back { border-bottom: 0; }
+/* Center icons + search in the narrow rail (rail 54px → center 27px) */
+.is-collapsed .nav-tab__icon { left: 19px; }
+.is-collapsed .nav-sidebar__search-wrap { padding-left: 7px; padding-right: 7px; }
+
+/* ---------- Collapsed-rail hover tooltip (DS "nav-tip") ----------------
+   A single shared callout rendered on <body> and positioned with JS so it
+   escapes the rail's overflow clip. Sky-blue pill, white icon + label, and
+   a left-pointing arrow — only shown while the rail is collapsed. */
+.nav-tip {
+  position: fixed; z-index: 1000;
+  display: flex; align-items: center; gap: 9px;
+  height: 36px; padding: 4px 14px;
+  background: #45b6e2; border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  pointer-events: none; white-space: nowrap;
+  opacity: 0; transform: translate(-4px, -50%);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.nav-tip.show { opacity: 1; transform: translate(0, -50%); }
+.nav-tip__icon { display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; flex: none; }
+.nav-tip__icon .proto-fa { color: #fff; font-size: 15px; }
+.nav-tip__label { font-family: var(--font-body); font-size: 14px; font-weight: var(--fw-regular); letter-spacing: 0.24px; color: #fff; }
+.nav-tip__arrow {
+  position: absolute; left: -6px; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+  border-right: 7px solid #45b6e2;
+}
+
+/* ---------- Content well ---------------------------------------------- */
+/* Universal 30px padding on all sides; the bottom adds the fixed-footer
+   height + 32px so the last block (incl. table pagination) clears the
+   footer and stays scrollable into view. */
+.proto-main {
+  min-width: 0;
+  padding: var(--proto-content-pad) var(--proto-content-pad)
+           calc(var(--proto-footer-h) + 32px);
+  background: #f9f9f9;
+}
+.proto-main-inner { max-width: none; margin: 0; }
+.proto-main-inner--full { max-width: none; }
+
+/* ---------- Table-footer divider (inset, not edge-to-edge) ------------ */
+/* Every section's pager footer carries a hairline above it. Instead of a
+   full-width border-top, draw the stroke as an inset ::before so it
+   honours the section's 30px side padding. Loaded first, so the page
+   stylesheets' own border-top is suppressed with !important and no page
+   styles compete for the ::before. */
+.leads-foot, .inv-foot, .agd-foot, .jobs-foot, .ts-foot,
+.proto-app .cli-foot {
+  border-top: 0 !important;
+  position: relative;
+}
+.leads-foot::before, .inv-foot::before, .agd-foot::before, .jobs-foot::before,
+.ts-foot::before, .proto-app .cli-foot::before {
+  content: "";
+  position: absolute; top: 0;
+  left: var(--proto-content-pad); right: var(--proto-content-pad);
+  height: 1px; background: #eeeeee;
+}
+@media (max-width: 768px) {
+  /* These footers shrink to 16px side padding on mobile — keep the
+     stroke aligned. (Leads/Invoices keep 30px padding, so are excluded.) */
+  .agd-foot::before, .jobs-foot::before, .ts-foot::before,
+  .proto-app .cli-foot::before {
+    left: 16px; right: 16px;
+  }
+}
+
+.proto-crumbs {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: var(--fs-sm); color: #908f8f;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+.proto-crumbs .proto-ico { width: 16px; height: 16px; }
+.proto-crumb {
+  border: 0; background: transparent; cursor: pointer; padding: 0;
+  font-family: var(--font-body); font-size: var(--fs-sm); color: var(--text-1);
+}
+.proto-crumb:hover { color: var(--primary-0); text-decoration: underline; }
+.proto-crumb.is-current { color: var(--text-0); cursor: default; font-weight: 400; }
+.proto-crumb.is-current:hover { text-decoration: none; }
+.proto-crumbs .proto-crumb-sep { color: #c8c8c8; width: auto; height: 12px; display: inline-flex; }
+.proto-crumb-sep .proto-fa { font-size: 11px; }
+
+/* page header */
+.proto-page-head { margin-bottom: var(--space-5); }
+.proto-page-head h1 {
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 28px; line-height: 1.15;
+  color: var(--text-0); letter-spacing: -0.4px; margin: 0;
+}
+.proto-page-head p {
+  margin: 8px 0 0; font-family: var(--font-body); font-size: var(--fs-h3); line-height: 1.5;
+  color: var(--text-1); max-width: 62ch;
+}
+
+/* ---------- Cards (V1 — white, 24px radius, soft double shadow) -------- */
+.proto-card {
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-card);
+}
+/* section variant — matches the 8px radius used by other page sections */
+.proto-card--section { border-radius: var(--radius-md); }
+
+/* ---------- Buttons (pill, Gilroy 700) -------------------------------- */
+.proto-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; cursor: pointer;
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 14px; line-height: 1;
+  border-radius: var(--radius-pill);
+  padding: 12px 24px; white-space: nowrap;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.proto-btn .proto-fa { font-size: 15px; }
+.proto-btn--primary { background: var(--primary-0); color: #fff; }
+.proto-btn--primary:hover { background: var(--primary-2); }
+.proto-btn--primary:disabled { background: var(--primary-0); opacity: 0.4; cursor: not-allowed; }
+.proto-btn--secondary { background: var(--primary-1); color: var(--primary-0); }
+.proto-btn--secondary:hover { background: #dbe7fb; }
+.proto-btn--ghost { background: transparent; color: var(--primary-0); }
+.proto-btn--ghost:hover { background: var(--primary-1); }
+
+.proto-divider { height: 1px; background: var(--border-0); margin: var(--space-5) 0; border: 0; }
+
+.proto-section-title {
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 20px; line-height: 1.3;
+  color: var(--text-0); margin-bottom: var(--space-3); letter-spacing: -0.1px;
+}
+
+/* generic stub */
+.proto-stub {
+  padding: 56px var(--space-5);
+  text-align: center; color: var(--text-1);
+}
+.proto-stub .proto-ico { width: 40px; height: 40px; margin: 0 auto var(--space-3); }
+.proto-stub .proto-fa { font-size: 38px; color: #c8c8c8; }
+.proto-stub h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 20px; color: var(--text-0); margin: 0 0 6px; }
+.proto-stub p { margin: 0; font-size: var(--fs-h3); line-height: 1.5; }
+
+/* toast */
+.proto-toast-wrap { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.proto-toast {
+  background: var(--grayscale-0); color: #fff;
+  font-family: var(--font-body); font-size: var(--fs-body); letter-spacing: 0.2px;
+  padding: 12px 18px; border-radius: var(--radius-input);
+  box-shadow: var(--shadow-pop);
+  animation: proto-toast-in 200ms ease-out;
+}
+@keyframes proto-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* chip rows (areas / contract types / rounding) */
+.proto-chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.proto-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border-0);
+  background: #fff;
+  color: var(--text-1);
+  font-family: var(--font-body); font-weight: 500; font-size: 13px; line-height: 1;
+  white-space: nowrap;
+}
+.proto-chip .proto-ico { width: 12px; height: 12px; }
+.proto-chip .proto-fa { font-size: 11px; }
+.proto-chip.is-on {
+  background: var(--success-bg);
+  border-color: #b6ecd0;
+  color: #0a8d57;
+}
+.proto-chip.is-on .proto-fa { color: var(--success-0); }
+.proto-chip.is-off { color: #908f8f; border-style: dashed; opacity: 0.85; }
+
+/* ---------- Responsive ------------------------------------------------- */
+
+/* Tablet & below: swap the wide wordmark for the compact stacked lockup.
+   (Tablet itself also auto-collapses the rail — handled in app.js by
+   forcing state.collapsed, which applies the existing .is-collapsed rail.) */
+@media (max-width: 1024px) {
+  .proto-topbar-brand .proto-logo--h { display: none; }
+  .proto-topbar-brand .proto-logo--v { display: block; }
+}
+
+@media (max-width: 768px) {
+  /* Hamburger replaces the persistent rail; top bar stays sticky/visible. */
+  .proto-hamburger { display: inline-flex; }
+
+  /* Single content column — the sidebar leaves the grid and becomes an
+     off-canvas drawer that slides over the content. Always expanded
+     (no collapsed rail on mobile). */
+  .proto-body.is-mobile { grid-template-columns: 1fr; }
+  .is-mobile .proto-sidebar {
+    display: block;
+    position: fixed; top: var(--proto-topbar-h); left: 0;
+    height: calc(100vh - var(--proto-topbar-h));
+    z-index: 70;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    box-shadow: 2px 0 16px rgba(0,0,0,0.18);
+  }
+  .is-mobile.nav-open .proto-sidebar { transform: translateX(0); }
+  /* The collapse rail is meaningless on mobile — the drawer is always full. */
+  .is-mobile .nav-sidebar__bottom { display: none; }
+
+  /* Dimmed scrim behind the open drawer; tap to dismiss. */
+  .is-mobile.nav-open .proto-scrim {
+    display: block;
+    position: fixed; top: var(--proto-topbar-h); left: 0; right: 0; bottom: 0;
+    background: rgba(32,32,32,0.42);
+    z-index: 60;
+  }
+
+  /* Footer leaves its fixed dock and flows as the last block of content,
+     spanning the full viewport width (cancel the content well's padding). */
+  .is-mobile .proto-footer {
+    position: static; left: auto; right: auto;
+    margin: var(--space-5) calc(-1 * var(--proto-content-pad)) calc(-1 * var(--proto-content-pad));
+  }
+
+  /* Existing page-level reflows. */
+  .proto-hero { flex-wrap: wrap; }
+  .proto-hero-stats { gap: var(--space-6); }
+  .proto-main { padding: var(--proto-content-pad); }
+  .proto-summary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .proto-engine-panel { grid-template-columns: 1fr; }
+  .proto-set-grid, .proto-fieldgrid { grid-template-columns: 1fr; }
+  .proto-build-row { grid-template-columns: minmax(80px, 140px) minmax(40px, 1fr) 72px; }
+}
+
+/* ---------- Top-bar account / org menu -------------------------------- */
+.proto-account { position: relative; }
+.proto-account-menu {
+  position: absolute; right: -4px; top: calc(100% + 12px);
+  width: 268px; padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border-0);
+  border-radius: 5px;
+  box-shadow: var(--shadow-pop);
+  z-index: 60;
+}
+.proto-account-menu[hidden] { display: none; }
+/* Triangle pointer under the avatar */
+.proto-account-arrow {
+  position: absolute; top: -7px; right: 22px;
+  width: 13px; height: 13px; background: #fff;
+  border-left: 1px solid var(--border-0);
+  border-top: 1px solid var(--border-0);
+  transform: rotate(45deg);
+}
+.proto-account-title {
+  font-family: var(--font-body); font-weight: var(--fw-bold);
+  font-size: 15px; line-height: 1.1; color: var(--text-0);
+  letter-spacing: -0.2px; padding: 0 2px 11px;
+}
+/* Org card */
+.proto-org-head {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: #f6f6f6; border: 0; border-radius: 4px; padding: 9px 11px;
+  cursor: pointer; text-align: left;
+}
+.proto-avatar--org { width: 20px; height: 20px; font-size: 9px; flex: 0 0 auto; font-family: var(--font-body); }
+.proto-org-name {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-body); font-weight: var(--fw-semibold);
+  font-size: 14px; color: var(--text-0); letter-spacing: -0.1px;
+}
+.proto-org-chev .proto-fa { font-size: 12px; color: #636363; }
+/* Roles within the org */
+.proto-org-roles { padding: 5px 0 1px; }
+.proto-org-roles[hidden] { display: none; }
+.proto-role-row {
+  display: flex; align-items: center; width: 100%;
+  padding: 7px 11px 7px 41px; border: 0; background: transparent; cursor: pointer;
+  border-radius: 4px;
+}
+.proto-role-row:hover { background: #f6f6f6; }
+.proto-role-name {
+  flex: 1 1 auto; text-align: left;
+  font-family: var(--font-body); font-size: 13px; color: var(--text-0);
+}
+.proto-role-action { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: 13px; }
+.proto-role-action--current { color: #9bb0ee; }
+.proto-role-action--switch { color: var(--primary-0); text-decoration: underline; }
+.proto-role-row.is-current { cursor: default; }
+.proto-role-row.is-current:hover { background: transparent; }
+.proto-account-sep { height: 1px; background: var(--border-0); margin: 11px 0 7px; }
+
+/* ---------- Multi-org switcher (account menu + top-bar context chip) --- */
+/* The menu lists every org, each expandable to its roles — cap + scroll. */
+.proto-account-menu { max-height: min(78vh, 640px); overflow-y: auto; }
+.proto-avatar--org { color: #fff; }
+.proto-org + .proto-org { margin-top: 4px; }
+.proto-org-head { transition: background 120ms ease; }
+.proto-org:not(.is-active) > .proto-org-head { background: #ffffff; }
+.proto-org:not(.is-active) > .proto-org-head:hover { background: #f6f6f6; }
+.proto-org.is-active > .proto-org-head { background: #eef2fd; }
+.proto-org.is-active > .proto-org-head .proto-org-name { color: var(--primary-0); }
+.proto-account-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 11px; border: 0; background: transparent; cursor: pointer;
+  border-radius: 4px;
+  font-family: var(--font-body); font-size: 13px; color: var(--text-0); text-align: left;
+}
+.proto-account-item:hover { background: #f6f6f6; }
+.proto-account-item .proto-ico { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+.proto-account-item .proto-fa { font-size: 16px; color: #202020; }
+
+/* ---------- Top-bar user button + locale flag ------------------------- */
+.proto-flagbtn {
+  width: 36px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; cursor: pointer; border-radius: 6px;
+}
+.proto-flagbtn:hover { background: transparent; }
+.proto-flag { display: inline-flex; width: 22px; height: 16px; }
+.proto-flag img, .proto-flag svg { width: 100%; height: 100%; display: block; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); object-fit: cover; }
+
+/* ---------- Country selector (top-bar flag → "Country Select" menu) ---- */
+.proto-locale { position: relative; }
+.proto-localebtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 34px; padding: 0 6px;
+  border: 0; background: transparent; cursor: pointer;
+  border-radius: 6px;
+  transition: background 120ms ease;
+}
+.proto-localebtn:hover { background: #f1f3f6; }
+.proto-localebtn .proto-flag { width: 24px; height: 16px; }
+.proto-country-menu {
+  position: absolute; right: -4px; top: calc(100% + 12px);
+  width: 244px; padding: 16px;
+  background: #fff;
+  border: 1px solid var(--border-0);
+  border-radius: 5px;
+  box-shadow: var(--shadow-pop);
+  z-index: 60;
+}
+.proto-country-menu[hidden] { display: none; }
+.proto-country-menu .proto-account-arrow { right: 22px; }
+.proto-country-menu .proto-account-title {
+  font-family: var(--font-body); font-weight: var(--fw-bold);
+  font-size: 15px; line-height: 1.1; letter-spacing: -0.2px; color: var(--text-0);
+  padding: 0 2px 10px;
+  border-bottom: 1px solid var(--border-0);
+  margin-bottom: 6px;
+}
+.proto-country-item {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  padding: 9px 8px; border: 0; background: transparent; cursor: pointer;
+  border-radius: 5px; text-align: left;
+}
+.proto-country-item:hover { background: #f6f6f6; }
+.proto-country-flagwrap { position: relative; flex: 0 0 auto; display: inline-flex; }
+.proto-country-flagwrap .proto-flag { width: 28px; height: 19px; }
+.proto-country-badge {
+  position: absolute; right: -5px; bottom: -4px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--success-0); border: 2px solid #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.proto-country-badge .fas { font-size: 7px; color: #fff; line-height: 1; }
+.proto-country-name {
+  flex: 1 1 auto; min-width: 0;
+  font-family: var(--font-body); font-weight: var(--fw-semibold);
+  font-size: 14px; color: var(--text-0); letter-spacing: -0.1px;
+}
+
+.proto-userbtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 6px 0 2px; margin-left: 2px;
+  border: 0; background: transparent; cursor: pointer; border-radius: 100px;
+}
+.proto-userbtn:hover { background: transparent; }
+.proto-userbtn-name { font-family: var(--font-body); font-weight: 700; font-size: 13px; line-height: 1.5; letter-spacing: 0.24px; color: #202020; }
+.proto-userbtn-chev { width: 14px; height: 14px; }
+.proto-userbtn-chev .proto-fa { font-size: 12px; color: #908f8f; }
+
+/* ---------- Page footer ----------------------------------------------- */
+.proto-footer {
+  position: fixed; z-index: 30;
+  left: var(--proto-sidebar-w); right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3);
+  background: #fff;
+  border-top: 1px solid var(--border-0);
+}
+.proto-body.is-collapsed .proto-footer { left: var(--proto-sidebar-collapsed-w); }
+.proto-footer-links { display: flex; gap: var(--space-5); }
+.proto-footer-links a { font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--teal-0); text-decoration: none; }
+.proto-footer-links a:hover { text-decoration: underline; }
+.proto-footer-brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.24px; color: #908f8f; }
+.proto-footer-brand img { height: 16px; width: auto; }

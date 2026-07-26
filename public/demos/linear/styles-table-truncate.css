@@ -1,0 +1,67 @@
+/* =====================================================================
+   Flex Work V1 — Global table truncation + hover reveal
+   ---------------------------------------------------------------------
+   A single, app-wide treatment applied to EVERY data table (Workforce,
+   Agencies, Clients, Leads, Jobs, Timesheets, Pricing, …). Goals:
+
+     1. Each text layer renders on ONE line — never wraps.
+     2. Overflowing text is truncated with an ellipsis at a sensible
+        per-column width.
+     3. Hovering anywhere in a column that has truncated cells smoothly
+        EXPANDS the whole column to reveal every cell's full value, then
+        collapses again on leave. The expanded width is measured from the
+        column's content and capped so the table never blows out.
+
+   The wrapping/measuring/expansion is driven by table-truncate.js, which
+   tags the text-bearing leaf of each cell with `.cc-clip`, flips
+   `.is-clipped` on when content overflows, and sets an inline max-width
+   on the column's clips while hovered. This file only styles those
+   hooks. Scoped under .proto-app to stay inside the prototype shell.
+   ===================================================================== */
+
+/* ---- The clip element: one line, ellipsis on overflow --------------- */
+/* max-width is the truncation cap; the column-expand interaction animates
+   this value (an inline max-width set per clip by the JS) with a smooth
+   ease-out, so the column glides open to fit its content and back. */
+.proto-app .cc-clip {
+  max-width: var(--cc-w, 240px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: max-width 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* Pure-text cells get a block clip (fills the cell, aligns with td text-align). */
+.proto-app .cc-clip--block { display: block; }
+/* Single-element cells (name span, email + copy button, sort label) keep
+   the text inline so trailing controls/glyphs stay on the same line. */
+.proto-app .cc-clip--inline {
+  display: inline-block;
+  vertical-align: middle;
+  min-width: 0;
+  max-width: var(--cc-w, 240px);
+}
+
+/* While a column with truncated cells is hovered, its clips carry the
+   `cc-col-open` flag (the actual expanded width is an inline max-width
+   measured from the column's content). Keeping the expanded text on one
+   line is what makes the reveal read as a clean column-width change. */
+.proto-app .cc-clip.cc-col-open { white-space: nowrap; }
+
+/* ---- Per-column width caps (longer, identity-bearing columns) ------- */
+.proto-app .jobs-att-c-client .cc-clip { --cc-w: 300px; }
+.proto-app .jobs-c-unit .cc-clip      { --cc-w: 260px; }
+.proto-app .jobs-c-loc .cc-clip       { --cc-w: 240px; }
+.proto-app .jobs-c-alt .cc-clip       { --cc-w: 200px; }
+.proto-app .agl-c-name .cc-clip       { --cc-w: 260px; }
+.proto-app .agl-c-email .cc-clip      { --cc-w: 220px; }
+.proto-app .agl-c-contact .cc-clip    { --cc-w: 180px; }
+
+/* The "Shifts Requiring Attention" header used to wrap to two lines to
+   keep its column narrow — now it stays on one line and truncates. */
+.proto-app .jobs-att-table th.jobs-att-c-shifts,
+.proto-app .jobs-att-table th.jobs-att-c-shifts .fw-th,
+.proto-app .jobs-att-table th.jobs-att-c-shifts .fw-th-label { white-space: nowrap; }
+.proto-app .jobs-att-c-shifts { width: 168px; }
+.proto-app .jobs-att-c-shifts .cc-clip { --cc-w: 128px; }
+
+

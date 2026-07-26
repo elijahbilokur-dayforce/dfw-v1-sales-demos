@@ -1,0 +1,25 @@
+/* =====================================================================
+   Flex Work V1 — Agency Member · Workforce (Active / Suspended /
+   Terminated)
+   ---------------------------------------------------------------------
+   The agency portal's worker lists reuse the Admin Workforce vocabulary
+   wholesale (wf-card / wf-section-head / wf-search / wf-chips /
+   wf-table + the agd-foot pager). This file only adds the agency-side
+   deltas: the New Worker pill slot in the section header, the wide
+   name columns from the production layout, and inert rows (the agency
+   portal has no worker record to open). Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Section-header action (New Worker, Active only) ----------- */
+.awf-head-actions { margin-left: auto; display: inline-flex; align-items: center; }
+
+/* ---------- Table deltas ---------------------------------------------- */
+/* Wide First / Last Name columns, like the production table — the DS
+   sort glyph (margin-left: auto) then sits at the column's right edge. */
+.awf-table th:nth-child(1), .awf-table th:nth-child(2) { width: 18%; }
+
+/* Rows are inert (no record behind them) — keep the resting cursor and
+   the flat row background of the production list. */
+.awf-table tbody td { cursor: default; }
+.awf-table tbody tr:hover td { background: inherit; }
+.awf-table tbody tr:nth-child(even):hover td { background: #f9f9f9; }

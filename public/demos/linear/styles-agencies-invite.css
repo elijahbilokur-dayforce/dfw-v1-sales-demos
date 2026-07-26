@@ -1,0 +1,54 @@
+/* =====================================================================
+   Flex Work V1 — Agencies → Invite ("Invite Agencies List")
+   ---------------------------------------------------------------------
+   Reuses the Agencies → Active Section card (.agl-card / .agl-head /
+   .agl-table from styles-agencies-list.css) and the Leads pager footer
+   (.leads-foot / .leads-pagination / .leads-show from styles-leads.css).
+   This file only adds the invite-specific bits: the header "Invite
+   Agency" action, the Status column, the per-row "…" menu, and the
+   flat (non-zebra) row treatment seen on this surface. Scoped under
+   .proto-app.
+   ===================================================================== */
+
+/* ---------- Header action ("Invite Agency") --------------------------- */
+/* Visual design comes from the shared .cmp-add section-header pill; this
+   only handles positioning within the .agl-head flex row. */
+.agl-head .inv-invite-btn {
+  margin-left: auto; flex: 0 0 auto;
+}
+
+/* ---------- Table — first/last cell padding to match card edges ------- */
+.inv-table th:first-child, .inv-table td:first-child { padding-left: 24px !important; }
+.inv-table th:last-child,  .inv-table td:last-child  { padding-right: 24px !important; }
+
+/* Zebra rows — matches the Agencies → Active / Leads tables (#f9f9f9 even,
+   #f2f2f2 hover). Reset the cell padding to the Active table's 15px 16px
+   so row height stays consistent — the shared .inv-table class otherwise
+   inherits the taller 22px padding from the invoices stylesheet. */
+.inv-table tbody tr.inv-row td { background: #fff; padding: 15px 16px; }
+.inv-table tbody tr.inv-row { cursor: pointer; transition: background-color 120ms; }
+.inv-table tbody tr.inv-row:nth-child(even) td { background: #f9f9f9; }
+.inv-table tbody tr.inv-row:hover td { background: #f2f2f2; }
+
+/* Status column */
+.inv-c-status { white-space: nowrap; color: #1f1f1f; }
+
+/* Agency Name — single line, truncate overflow with ellipsis */
+.inv-table th.agl-c-name { white-space: nowrap; }
+.inv-table td.agl-c-name {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Per-row action menu ("…") */
+.inv-c-act { width: 56px; text-align: right; white-space: nowrap; }
+.inv-menu {
+  border: 0; background: transparent; cursor: pointer;
+  width: 24px; height: 24px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #908f8f; transition: background-color 120ms, color 120ms;
+}
+.inv-menu:hover { background: #f2f2f2; color: #1f1f1f; }
+.inv-menu .proto-fa { font-size: 18px; }

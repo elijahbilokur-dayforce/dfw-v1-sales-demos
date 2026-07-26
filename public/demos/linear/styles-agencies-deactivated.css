@@ -1,0 +1,129 @@
+/* =====================================================================
+   Flex Work V1 — Agencies → Deactivated ("Deactivated Agency Contracts")
+   Reuses the V1 Section card shell shared with Agencies → Active
+   (.agl-card / .agl-head / .agl-title / .agl-head-ico). Adds the
+   3-column table, the trailing row-action cell, and the footer pager
+   (entries summary, page numbers, page-size select). Scoped under
+   .proto-app.
+   ===================================================================== */
+
+/* ---------- Table (V1 fw-table — matches Agencies → Active) ----------- */
+.agd-table-wrap { margin: 0 30px; padding: 12px 0 4px; overflow-x: auto; }
+.agd-table { width: 100%; border-collapse: collapse; }
+
+.agd-table thead th {
+  text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eeeeee;
+  white-space: nowrap;
+}
+.agd-table thead th.agd-c-name { padding-left: 24px; }
+.agd-table thead th.agd-c-actions { width: 56px; padding-right: 24px; }
+
+.agd-table tbody td {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #1f1f1f;
+  padding: 15px 16px;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle;
+}
+.agd-table tbody tr:last-child td { border-bottom: 0; }
+.agd-table tbody tr.agd-row { cursor: pointer; transition: background-color 120ms; }
+.agd-table tbody tr.agd-row:nth-child(even) td { background: #f9f9f9; }
+.agd-table tbody tr.agd-row:hover td { background: #f2f2f2; }
+
+.agd-c-name { padding-left: 24px !important; color: #1f1f1f; white-space: nowrap; }
+.agd-c-contact {
+  color: #1f1f1f;
+  max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.agd-c-actions { width: 56px; padding-right: 24px !important; text-align: right; white-space: nowrap; }
+
+/* email cell: text + copy button */
+.agd-c-email { white-space: nowrap; }
+.agd-email { color: #1f1f1f; }
+.agd-copy {
+  border: 0; background: transparent; cursor: pointer;
+  color: var(--primary-0);
+  padding: 3px; margin-left: 8px; vertical-align: middle;
+  display: inline-flex; border-radius: 4px;
+}
+.agd-copy:hover { background: var(--primary-1); }
+.agd-copy .proto-fa { font-size: 14px; }
+
+/* row-action ellipsis */
+.agd-rowmenu {
+  border: 0; background: transparent; cursor: pointer;
+  color: #908f8f;
+  padding: 5px 7px; border-radius: var(--radius-input);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color 120ms, color 120ms;
+}
+.agd-rowmenu:hover { background: #f0f0f0; color: #1f1f1f; }
+.agd-rowmenu .proto-fa { font-size: 16px; }
+
+/* ---------- Footer pager ---------------------------------------------- */
+.agd-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 30px;
+  border-top: 1px solid #eeeeee;
+  flex-wrap: wrap;
+}
+.agd-foot-summary {
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: #908f8f;
+  white-space: nowrap;
+}
+
+.agd-pager { display: flex; align-items: center; gap: 8px; }
+.agd-page {
+  min-width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 10px;
+  border: 0; background: transparent; cursor: pointer;
+  border-radius: var(--radius-input);
+  font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 14px;
+  color: var(--primary-0);
+  transition: background-color 120ms, color 120ms;
+}
+.agd-page:hover { background: var(--primary-1); }
+.agd-page.is-on {
+  background: var(--primary-0);
+  color: #fff;
+}
+.agd-page.is-on:hover { background: var(--primary-hover, #2553b8); }
+.agd-page--nav { color: #908f8f; }
+.agd-page--nav:hover { background: #f0f0f0; color: #1f1f1f; }
+.agd-page--nav:disabled { color: #d4d3d4; cursor: default; background: transparent; }
+.agd-page .proto-fa { font-size: 14px; }
+
+/* ---------- "Show N entries" select ----------------------------------- */
+.agd-foot-show {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: #1f1f1f;
+  white-space: nowrap;
+}
+.agd-select-wrap { position: relative; display: inline-flex; }
+.agd-select {
+  appearance: none; -webkit-appearance: none;
+  border: 1px solid #dcdcdc; border-radius: var(--radius-input);
+  background: #fff; cursor: pointer;
+  font-family: var(--font-body); font-size: 14px; color: #1f1f1f;
+  padding: 8px 34px 8px 14px;
+  transition: border-color 150ms;
+}
+.agd-select:hover { border-color: #bebebe; }
+.agd-select:focus { outline: none; border-color: var(--primary-0); }
+.agd-select-caret {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: #908f8f;
+}
+.agd-select-caret .proto-fa { font-size: 12px; }
+
+@media (max-width: 768px) {
+  .agd-table thead th.agd-c-name, .agd-c-name { padding-left: 16px !important; }
+  .agd-table thead th.agd-c-actions, .agd-c-actions { padding-right: 16px !important; }
+  .agd-table-wrap { margin-left: 16px; margin-right: 16px; }
+  .agd-foot { padding: 16px; }
+}

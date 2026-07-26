@@ -1,0 +1,163 @@
+/* =====================================================================
+   Flex Work V1 — Workforce → Applicants & Talent
+   ---------------------------------------------------------------------
+   Same design treatment as Agencies → Active (styles-agencies-list.css):
+   a white DS Section card (1px #eeeeee border, 24px radius, soft double
+   shadow) with a 60px header, a V1 filter-pill rail, and the compact DS
+   Table — #908f8f Helvetica headers, 15px cells, #f9f9f9 zebra, #ebf8ff
+   hover rows, hairline #eeeeee dividers, 24px edge padding. Applicants
+   leads with the DS Tab ("All Applicants") + a primary Add action and a
+   search field; Talent leads with the id-card header + search. Scoped
+   under .proto-app.
+   ===================================================================== */
+
+/* ---------- List card (V1 Section) ------------------------------------ */
+.wf-card {
+  background: #fff;
+  border: 1px solid #eeeeee;
+  border-radius: var(--radius-md);
+  margin-top: var(--space-3);
+  overflow: hidden;
+}
+
+/* ---------- Talent header — DS Section header (icon + title), 60px ---- */
+.wf-section-head {
+  display: flex; align-items: center; gap: 16px;
+  min-height: 60px; padding: 14px 30px;
+  border-bottom: 1px solid #eeeeee;
+}
+.wf-section-ico { width: 24px; height: 24px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; }
+.wf-section-ico .proto-fa { font-size: 22px; color: #202020; }
+.wf-section-title {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 20px; line-height: 26px; letter-spacing: -0.1px;
+  color: #1f1f1f; margin: 0;
+}
+
+/* ---------- Applicants header — DS Tabs (60px, active bold + underline) */
+.wf-tabs {
+  display: flex; align-items: stretch; gap: 24px;
+  min-height: 60px; padding: 0 24px;
+  border-bottom: 1px solid #eeeeee;
+}
+.wf-tab {
+  position: relative; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 15px; letter-spacing: 0.24px;
+  color: #908f8f; font-weight: 500; padding: 0 4px;
+}
+.wf-tab.is-active { color: #1f1f1f; font-weight: 700; }
+.wf-tab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: #1f1f1f; border-radius: 3px 3px 0 0;
+}
+
+/* ---------- Toolbar (search + optional Add) --------------------------- */
+.wf-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 20px 30px 4px;
+}
+.wf-search {
+  display: flex; align-items: center; gap: 8px;
+  width: 248px; max-width: 100%; height: 40px; box-sizing: border-box;
+  padding: 8px 10px;
+  background: #F9F9F9; border: 1px solid #EEEEEE; border-radius: 4px;
+}
+.wf-search-input {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px; color: var(--text-0);
+}
+.wf-search-input::placeholder { color: #908f8f; }
+.wf-search-btn {
+  flex: 0 0 auto; width: 24px; height: 24px;
+  border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.wf-search-btn .proto-ico { width: 24px; height: 24px; }
+.wf-search-btn .proto-fa { font-size: 24px; color: #737373; transition: color 120ms; }
+.wf-search-btn:hover .proto-fa { color: var(--text-0); }
+
+/* primary "Add Applicant" — promoted into the tab header; visual design
+   comes from the shared .cmp-add section-header pill, this only positions it */
+.wf-tabs-actions { margin-left: auto; display: inline-flex; align-items: center; }
+
+/* ---------- Filter-pill rail (V1 pills, mirrors .agl-pill) ------------- */
+.wf-chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 30px 4px; }
+.wf-chip {
+  box-sizing: border-box; height: 30px; cursor: pointer;
+  border: 0; background: #EEEEEE; color: #202020;
+  font-family: var(--font-body); font-weight: 700; font-size: 12px; line-height: 1;
+  padding: 8px 10px; border-radius: 4px;
+  transition: color 150ms, background-color 150ms;
+}
+
+/* ---------- Table (V1 fw-table treatment, mirrors .agl-table) --------- */
+.wf-table-wrap { margin: 0 30px; padding: 12px 0 4px; overflow-x: auto; }
+.wf-table { width: 100%; border-collapse: collapse; }
+
+.wf-table thead th {
+  text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; letter-spacing: 0.24px;
+  color: #908f8f;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eeeeee;
+  white-space: nowrap;
+}
+.wf-table thead th:first-child { padding-left: 24px; }
+.wf-table th[data-sort] { cursor: pointer; user-select: none; }
+.wf-table th[data-sort]:hover { color: #737373; }
+.wf-table th .fw-th { display: flex; align-items: center; gap: 10px; }
+.wf-table th .fw-sort { margin-left: auto; color: #bcbbbc; }
+.wf-table th .fw-sort .proto-fa { font-size: 13px; }
+.wf-table th .fw-sort.is-on { color: var(--primary-0); }
+
+.wf-table tbody td {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0.24px;
+  color: #1f1f1f;
+  padding: 15px 16px;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.wf-table tbody td:first-child { padding-left: 24px; }
+.wf-table tbody tr:last-child td { border-bottom: 0; }
+.wf-table tbody tr:nth-child(even) td { background: #f9f9f9; }
+.wf-table tbody tr:hover td { background: #f2f2f2; }
+
+/* centred numeric columns (Talent — Past / Active / Future) */
+.wf-table th.wf-c-center, .wf-table td.wf-c-center { text-align: center; }
+.wf-table tbody tr.wf-row { cursor: pointer; }
+
+/* action column (open in new) */
+.wf-table th.wf-c-act, .wf-table td.wf-c-act { width: 56px; text-align: right; padding-right: 24px; }
+.wf-open {
+  border: 0; background: transparent; cursor: pointer;
+  width: 30px; height: 30px; border-radius: 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #282828; transition: background-color 120ms;
+}
+.wf-open:hover { background: #e6eefc; color: var(--primary-0); }
+.wf-open .proto-fa { font-size: 16px; }
+
+/* ---------- Footer pager (reuses the DS .agd-foot treatment) ---------- */
+.wf-card .agd-foot { border-top: 1px solid #eeeeee; }
+.wf-table .wf-empty-row td {
+  text-align: center; color: #908f8f; padding: 28px 16px;
+}
+
+@media (max-width: 768px) {
+  .wf-section-head, .wf-toolbar, .wf-chips { padding-left: 16px; padding-right: 16px; }
+  .wf-tabs { padding-left: 16px; padding-right: 16px; }
+  .wf-table thead th:first-child, .wf-table tbody td:first-child { padding-left: 16px; }
+  .wf-table th.wf-c-act, .wf-table td.wf-c-act { padding-right: 16px; }
+  .wf-table-wrap { margin-left: 16px; margin-right: 16px; }
+  .wf-toolbar { flex-wrap: wrap; }
+}
+
+/* ---------- Contractor tag (Contractors feature flag) ----------------- */
+.wf-name-cell { display: inline-flex; align-items: center; }
+.wf-tag {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 8px;
+  border-radius: 100px; font-family: var(--font-body); font-weight: 700;
+  font-size: 10px; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap;
+}
+.wf-tag--contractor { background: #e6eefc; color: var(--primary-0); margin-left: 8px; }

@@ -1,0 +1,222 @@
+/* ============================================================================
+   Flex Work V1 — Settings → Feature Flags
+   Opt-in capability list with DS pill toggles. White 8px section card,
+   Gilroy titles, Helvetica body, Dayforce-blue accents, success-green
+   switch (the DS "switch on" color). Scoped under .proto-app.
+   ============================================================================ */
+
+/* ---------- Card + header ------------------------------------------------- */
+.proto-app .ff-card { padding: 0; overflow: hidden; }
+
+.proto-app .ff-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 26px 28px 24px;
+  border-bottom: 1px solid var(--grayscale-6);
+}
+.proto-app .ff-head-ico {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-1);
+  color: var(--primary-0);
+}
+.proto-app .ff-head-ico .proto-fa { font-size: 20px; }
+.proto-app .ff-head-copy { flex: 1 1 auto; min-width: 0; }
+.proto-app .ff-head-title {
+  margin: 2px 0 6px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 22px;
+  color: var(--text-0);
+}
+.proto-app .ff-head-sub {
+  margin: 0;
+  max-width: 64ch;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--grayscale-1);
+  text-wrap: pretty;
+}
+.proto-app .ff-head-count {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 7px 14px;
+  border: 1px solid var(--grayscale-3);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--grayscale-1);
+  white-space: nowrap;
+}
+.proto-app .ff-head-count b { font-weight: 700; color: var(--text-0); }
+.proto-app .ff-head-count.is-active {
+  border-color: #b6ecd0;
+  background: var(--success-bg);
+  color: #0a8d57;
+}
+.proto-app .ff-head-count.is-active b { color: #0a8d57; }
+
+/* ---------- Flag list ----------------------------------------------------- */
+.proto-app .ff-list { list-style: none; margin: 0; padding: 0; }
+.proto-app .ff-flag {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--grayscale-6);
+  border-left: 3px solid transparent;
+  transition: background-color 150ms, border-color 150ms;
+}
+.proto-app .ff-flag:last-child { border-bottom: 0; }
+.proto-app .ff-flag.is-on {
+  background: #fafcff;
+  border-left-color: var(--primary-0);
+}
+
+.proto-app .ff-flag-ico {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border-radius: 10px;
+  background: var(--grayscale-4);
+  color: var(--grayscale-1);
+  transition: background-color 150ms, color 150ms;
+}
+.proto-app .ff-flag-ico .proto-fa { font-size: 17px; }
+.proto-app .ff-flag.is-on .ff-flag-ico { background: var(--primary-1); color: var(--primary-0); }
+
+.proto-app .ff-flag-main { flex: 1 1 auto; min-width: 0; }
+.proto-app .ff-flag-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 7px;
+}
+.proto-app .ff-flag-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 16px;
+  color: var(--text-0);
+}
+.proto-app .ff-flag-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--grayscale-4);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--grayscale-1);
+}
+.proto-app .ff-flag-area-ico { width: 11px; height: 11px; }
+.proto-app .ff-flag-area-ico .proto-fa { font-size: 11px; }
+
+.proto-app .ff-flag-summary {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-1);
+  text-wrap: pretty;
+}
+.proto-app .ff-flag-effect {
+  margin: 10px 0 0;
+  max-width: 72ch;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--grayscale-1);
+  text-wrap: pretty;
+}
+.proto-app .ff-flag-effect-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--grayscale-4);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--grayscale-2);
+  vertical-align: 1px;
+}
+.proto-app .ff-flag.is-on .ff-flag-effect { color: var(--text-1); }
+.proto-app .ff-flag.is-on .ff-flag-effect-tag {
+  background: var(--success-bg);
+  color: #0a8d57;
+}
+
+/* ---------- Pill toggle (DS success-green "switch on") -------------------- */
+.proto-app .ff-flag-control {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding-top: 2px;
+}
+.proto-app .ff-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.proto-app .ff-switch-track {
+  display: block;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--grayscale-3);
+  transition: background-color 180ms ease;
+}
+.proto-app .ff-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease;
+}
+.proto-app .ff-switch[aria-checked="true"] .ff-switch-track { background: var(--success-0); }
+.proto-app .ff-switch[aria-checked="true"] .ff-switch-thumb { transform: translateX(20px); }
+.proto-app .ff-switch:focus-visible { outline: none; }
+.proto-app .ff-switch:focus-visible .ff-switch-track {
+  box-shadow: 0 0 0 3px rgba(48, 103, 219, 0.25);
+}
+.proto-app .ff-state {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grayscale-2);
+}
+.proto-app .ff-flag.is-on .ff-state { color: #0a8d57; }
+
+/* ---------- Responsive ---------------------------------------------------- */
+@media (max-width: 768px) {
+  .proto-app .ff-head { flex-wrap: wrap; padding: 20px 18px 18px; }
+  .proto-app .ff-head-count { align-self: flex-start; order: 3; margin-left: 60px; }
+  .proto-app .ff-flag { padding: 20px 18px; gap: 14px; }
+  .proto-app .ff-flag-control { flex-direction: row-reverse; gap: 10px; align-items: center; }
+}

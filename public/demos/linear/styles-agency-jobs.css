@@ -1,0 +1,39 @@
+/* =====================================================================
+   FLEX WORK V1 · styles-agency-jobs  (IA version: V1)
+   ---------------------------------------------------------------------
+   Agency Member — Jobs → Past / Active / Future. Column sizing + the
+   agency-only cells layered on top of the Admin jobs vocabulary
+   (styles-jobs.css: .jobs-table / .jobs-badge / .jobs-tabs …) and the
+   agency Clients avatar (.amc-avatar, styles-agency-clients.css).
+   ===================================================================== */
+
+/* ---------- Column sizing ------------------------------------------- */
+.proto-app .amj-c-marker { width: 44px; }
+.proto-app .amj-c-est    { min-width: 220px; }
+.proto-app .amj-c-name   { min-width: 110px; }
+.proto-app .amj-c-date   { min-width: 150px; }
+.proto-app .amj-c-start  { min-width: 96px; }
+.proto-app .amj-c-loc    { min-width: 260px; }
+.proto-app .amj-c-fill   { width: 110px; }
+.proto-app .amj-c-bill   { width: 100px; }
+.proto-app .amj-c-status { width: 140px; }
+.proto-app .amj-c-ext    { width: 48px; text-align: right; }
+
+/* ---------- Establishment cell (avatar + name) ----------------------- */
+.proto-app .amj-est { gap: 12px; white-space: nowrap; }
+.proto-app .amj-est > span:last-child { white-space: nowrap; }
+
+/* ---------- Fulfilled badge — wide pill, per the agency screenshots -- */
+.proto-app .amj-table .jobs-badge { min-width: 64px; }
+
+/* ---------- External-link glyph -------------------------------------- */
+.proto-app .amj-ext {
+  width: 28px; height: 28px; border: 0; border-radius: 4px;
+  background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #202020;
+}
+.proto-app .amj-ext:hover { background: #eaeaea; }
+.proto-app .amj-ext .proto-fa { font-size: 15px; }
+
+/* Rows open the agency job record — keep the table's pointer cursor. */

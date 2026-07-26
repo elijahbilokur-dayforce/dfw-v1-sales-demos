@@ -1,0 +1,364 @@
+/* =====================================================================
+   Flex Work V1 — Agencies → Invoices ("Agency Invoices")
+   ---------------------------------------------------------------------
+   Builds on the shared Section card (.agl-card / .agl-head / .agl-table
+   from styles-agencies-list.css) and the Leads pager (.leads-foot from
+   styles-leads.css). This file adds only the Invoices-specific bits:
+   the header collapse chevron, the two-tab strip, the Agency/Unit/Status/
+   Date filter pills, the row checkbox + blue Booking ID link + clipped
+   Status column, and a non-zebra airy table. Scoped under .proto-app.
+   ===================================================================== */
+
+/* ---------- Header ---------------------------------------------------- */
+.inv-head { gap: 14px; }
+
+/* ---------- Tab strip -------------------------------------------------- */
+.inv-tabs {
+  position: relative;
+  display: flex; gap: 36px;
+  padding: 8px 30px 0;
+}
+/* hairline inset to the 30px horizontal padding (not edge to edge) */
+.inv-tabs::after {
+  content: ""; position: absolute; left: 30px; right: 30px; bottom: 0;
+  height: 1px; background: #eeeeee;
+}
+.inv-tab {
+  position: relative;
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-body); font-size: 16px; font-weight: 500; letter-spacing: 0.1px;
+  color: #908f8f; padding: 16px 2px;
+  transition: color 120ms;
+}
+.inv-tab:hover { color: #545454; }
+.inv-tab.is-active { color: #1f1f1f; font-weight: 600; }
+.inv-tab.is-active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 3px; background: #1f1f1f; border-radius: 3px 3px 0 0; z-index: 1;
+}
+
+/* ---------- Filter pills ---------------------------------------------- */
+.inv-filters { padding: 22px 30px 6px; gap: 12px; }
+.inv-pill {
+  box-sizing: border-box; height: 30px;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  border: 0; background: #EEEEEE; color: #202020;
+  font-family: var(--font-body); font-weight: 700; font-size: 12px; line-height: 1;
+  padding: 8px 10px; border-radius: 4px;
+  transition: color 150ms, background-color 150ms;
+}
+
+/* ---------- Table: airy, non-zebra, with checkbox + status ------------ */
+.inv-table-wrap { padding: 6px 0 0; }
+.inv-table thead th {
+  padding: 14px 18px;
+}
+.inv-table tbody td {
+  padding: 22px 18px;
+  border-bottom: 1px solid #f0f0f0;
+}
+/* override the shared zebra/hover — invoices rows stay white */
+.inv-table tbody tr.inv-row:nth-child(even) td { background: #fff; }
+.inv-table tbody tr.inv-row:hover td { background: #f2f2f2; }
+
+/* edge padding to match the card */
+.inv-table th:first-child, .inv-table td:first-child { padding-left: 24px; }
+.inv-table th.inv-c-status, .inv-table td.inv-c-status { padding-right: 24px; }
+
+/* checkbox column */
+.inv-c-check { width: 30px; }
+.inv-check {
+  display: inline-block; width: 22px; height: 22px;
+  border: 1.5px solid #d3d3d3; border-radius: 5px; background: #fff;
+  cursor: pointer; vertical-align: middle; position: relative;
+  transition: border-color 120ms, background-color 120ms;
+}
+.inv-check:hover { border-color: var(--primary-0); }
+.inv-check.is-checked { background: var(--primary-0); border-color: var(--primary-0); }
+.inv-check.is-checked::after {
+  content: ""; position: absolute; left: 7px; top: 3px;
+  width: 5px; height: 10px;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* unit column — wide, primary text */
+.inv-c-unit { min-width: 360px; color: #1f1f1f; }
+
+/* booking date */
+.inv-c-date { white-space: nowrap; color: #1f1f1f; }
+
+/* booking id — blue link, truncated */
+.inv-c-id { min-width: 280px; }
+.inv-bookingid {
+  display: inline-block; max-width: 240px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
+  color: #4f9af0; text-decoration: none;
+  font-family: var(--font-body); font-size: 14px; letter-spacing: 0.24px;
+}
+.inv-bookingid:hover { color: var(--primary-0); text-decoration: underline; }
+
+/* agency */
+.inv-c-agency { white-space: nowrap; color: #1f1f1f; }
+
+/* amount */
+.inv-c-amount { white-space: nowrap; color: #1f1f1f; }
+
+/* status — sits at the right; clipped by the table edge in narrow views */
+.inv-c-status { min-width: 120px; }
+.inv-status {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border-radius: 100px;
+  font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+}
+.inv-status--paid    { background: var(--success-bg); color: var(--success-0); }
+.inv-status--pending { background: #fff4d9; color: #9a6b00; }
+.inv-status--overdue { background: #fde7e7; color: #c4332f; }
+
+/* footer hairline already provided by .leads-foot */
+.inv-foot { border-top: 1px solid #f0f0f0; }
+
+/* ---------- Consolidated Invoices empty state ------------------------- */
+.inv-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 72px 24px 84px;
+}
+.inv-empty-ico {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f6f6f6; color: #bbbbbb; margin-bottom: 18px;
+}
+.inv-empty-ico .proto-fa { font-size: 26px; }
+.inv-empty-title {
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 18px;
+  color: #1f1f1f; margin: 0 0 8px;
+}
+.inv-empty-sub {
+  font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: #908f8f;
+  max-width: 420px; margin: 0;
+}
+
+@media (max-width: 768px) {
+  .inv-tabs, .inv-filters { padding-left: 16px; padding-right: 16px; }
+  .inv-tabs::after { left: 16px; right: 16px; }
+  .inv-table th:first-child, .inv-table td:first-child { padding-left: 16px; }
+}
+
+/* =====================================================================
+   Contractors source (Contractors feature flag)
+   ---------------------------------------------------------------------
+   The Contractors line-item + consolidated tables reuse the agency
+   .inv-table / .inv-c-* treatment verbatim — only the source toggle,
+   the consolidate action, the extra status pills, the locked checkbox
+   and the work-record badge are defined here.
+   ===================================================================== */
+/* high-level Agencies / Contractors source filter (segmented control) */
+.inv-srcfilter {
+  display: inline-flex; gap: 4px; margin: 18px 30px 2px; padding: 4px;
+  background: #f2f4f7; border-radius: 10px;
+}
+.inv-seg {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 0;
+  background: transparent; padding: 7px 16px; border-radius: 7px;
+  font-family: var(--font-body); font-weight: 600; font-size: 13px; letter-spacing: .1px;
+  color: #6b6b6b; transition: background-color 120ms, color 120ms;
+}
+.inv-seg:hover { color: #1f1f1f; }
+.inv-seg.is-active { background: #fff; color: var(--primary-0); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.inv-seg-ico { width: 14px; height: 14px; }
+.inv-seg-ico .proto-fa { font-size: 13px; }
+
+/* Consolidate action — lives in the filter row, pushed to the right */
+.inv-filters--ctr { align-items: center; }
+.inv-consolidate { margin-left: auto; flex: 0 0 auto; white-space: nowrap; }
+.inv-consolidate[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* locked (already-consolidated) checkbox — green tick, not selectable */
+.inv-check.is-locked { background: var(--success-0); border-color: var(--success-0); cursor: default; }
+.inv-check.is-locked:hover { border-color: var(--success-0); }
+.inv-check.is-locked::after {
+  content: ""; position: absolute; left: 7px; top: 3px;
+  width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* extra status pills used by contractor rows */
+.inv-status--approved { background: var(--success-bg); color: var(--success-0); }
+.inv-status--submitted { background: #eef3fe; color: #2553b8; }
+.inv-status--consolidated { background: var(--success-bg); color: var(--success-0); }
+
+/* work-record count badge (consolidated invoices) */
+.ctr-workrec {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px;
+  padding: 0 8px; border-radius: 100px; background: #e6eefc; color: var(--primary-0);
+  font-weight: 700; font-size: 12px;
+}
+
+/* consolidated-tab intro note */
+.ctr-consolidated-note {
+  display: flex; align-items: center; gap: 10px; padding: 18px 24px 2px;
+  color: #6b6b6b; font-family: var(--font-body); font-size: 13px; line-height: 1.5;
+}
+.ctr-note-ico { width: 18px; height: 18px; flex: 0 0 auto; color: var(--primary-0); }
+.ctr-note-ico .proto-fa { font-size: 15px; }
+
+@media (max-width: 768px) {
+  .inv-srcfilter { margin-left: 16px; margin-right: 16px; }
+  .ctr-consolidated-note { padding-left: 16px; padding-right: 16px; }
+}
+
+/* =====================================================================
+   Consolidated Invoice modal
+   ---------------------------------------------------------------------
+   Opened by clicking a row on Invoice Line Items. Centered dialog with
+   the invoice number + status pill, the amount, a 3-column underlined
+   field grid (bill to / remit to / terms), and the line items grouped
+   by unit with Subtotal + Total rows. Reuses .inv-bookingid for the
+   booking link and .proto-btn--secondary for Done.
+   ===================================================================== */
+.proto-app .inv-row[data-invrow] { cursor: pointer; }
+
+.proto-app .invm-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(32, 38, 45, 0.45);
+}
+.proto-app .invm-modal {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: min(1120px, 100%);
+  max-height: calc(100vh - 56px);
+  background: #fff; border-radius: 12px;
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+/* in/out motion — scrim fades, panel slides up + fades (brand slideInUp
+   pattern: 0.3s ease-out, 20px travel). Exit plays the reverse, slightly
+   faster, before the modal is dropped from state (see is-closing in JS). */
+@keyframes invmScrimIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes invmScrimOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes invmPanelIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes invmPanelOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(16px); }
+}
+.proto-app .invm-overlay { animation: invmScrimIn 250ms ease-out; }
+.proto-app .invm-modal { animation: invmPanelIn 300ms ease-out; }
+.proto-app .invm-overlay.is-closing {
+  animation: invmScrimOut 200ms ease-in forwards;
+  pointer-events: none;
+}
+.proto-app .invm-overlay.is-closing .invm-modal {
+  animation: invmPanelOut 200ms ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto-app .invm-overlay,
+  .proto-app .invm-modal,
+  .proto-app .invm-overlay.is-closing,
+  .proto-app .invm-overlay.is-closing .invm-modal { animation: none; }
+}
+
+.proto-app .invm-scroll { overflow-y: auto; padding: 42px 56px 44px; }
+.proto-app .invm-close {
+  position: absolute; top: 18px; right: 18px; z-index: 2;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%;
+  background: #d9d9d9; color: #fff; cursor: pointer;
+  transition: background-color 150ms;
+}
+.proto-app .invm-close:hover { background: #bdbdbd; }
+.proto-app .invm-close .proto-fa { font-size: 15px; }
+.proto-app .invm-title {
+  margin: 2px 0 36px; text-align: center;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 27px; letter-spacing: -0.4px; color: #1f1f1f;
+}
+
+/* number + status pill on the left, amount on the right */
+.proto-app .invm-toprow {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 24px; margin-bottom: 28px;
+}
+.proto-app .invm-idwrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.proto-app .invm-num {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 21px; color: #1f1f1f;
+}
+.proto-app .invm-badge {
+  display: inline-flex; align-items: center; flex: 0 0 auto;
+  padding: 7px 15px; border-radius: 100px;
+  font-family: var(--font-body); font-weight: 700; font-size: 11px;
+  letter-spacing: 0.7px; text-transform: uppercase; color: #fff;
+}
+.proto-app .invm-badge--generated { background: #f6c651; }
+.proto-app .invm-badge--paid { background: var(--success-0); }
+.proto-app .invm-badge--overdue { background: #e13336; }
+.proto-app .invm-amount { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.proto-app .invm-amount-val {
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 21px; color: #1f1f1f; white-space: nowrap;
+}
+.proto-app .invm-amount-label { font-family: var(--font-body); font-size: 13px; color: #908f8f; }
+
+/* 3-column underlined field grid */
+.proto-app .invm-fields {
+  display: grid; grid-template-columns: 1fr 1.15fr 0.85fr;
+  column-gap: 44px; row-gap: 24px;
+}
+.proto-app .invm-field { display: flex; flex-direction: column; min-width: 0; }
+.proto-app .invm-flabel { font-family: var(--font-body); font-size: 13px; color: #9b9b9b; }
+.proto-app .invm-fvalue {
+  min-height: 26px; padding: 9px 0 12px;
+  border-bottom: 1px solid #e6e6e6;
+  font-family: var(--font-body); font-size: 15px; color: #1f1f1f;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.proto-app .invm-pdf { color: #4f9af0; text-decoration: none; }
+.proto-app .invm-pdf:hover { color: var(--primary-0); text-decoration: underline; }
+
+/* line items */
+.proto-app .invm-sub {
+  margin: 40px 0 20px;
+  font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: 17px; color: #1f1f1f;
+}
+.proto-app .invm-items { overflow-x: auto; }
+.proto-app .invm-table { width: 100%; border-collapse: collapse; min-width: 880px; }
+.proto-app .invm-group td {
+  background: #f7f8f9; border: 1px solid #ececec;
+  padding: 24px 16px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px; color: #1f1f1f;
+}
+.proto-app .invm-cols th {
+  padding: 18px 16px 12px; text-align: left;
+  font-family: var(--font-body); font-weight: 700; font-size: 14px; color: #6f6f6f;
+  border-bottom: 1px solid #ececec; white-space: nowrap;
+}
+.proto-app .invm-item td {
+  padding: 20px 16px; border-bottom: 1px solid #ececec;
+  font-family: var(--font-body); font-size: 14px; color: #1f1f1f; white-space: nowrap;
+}
+.proto-app .invm-item td:first-child { white-space: normal; }
+.proto-app .invm-bid { max-width: 150px; }
+.proto-app .invm-sum td {
+  padding: 20px 16px 4px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px;
+  color: #1f1f1f; white-space: nowrap;
+}
+.proto-app .invm-sum--total td { padding: 16px 16px 6px; }
+
+/* footer */
+.proto-app .invm-foot { display: flex; justify-content: center; margin-top: 36px; }
+.proto-app .invm-done { min-width: 128px; }
+
+@media (max-width: 900px) {
+  .proto-app .invm-overlay { padding: 12px; }
+  .proto-app .invm-modal { max-height: calc(100vh - 24px); }
+  .proto-app .invm-scroll { padding: 34px 20px 30px; }
+  .proto-app .invm-fields { grid-template-columns: 1fr; row-gap: 16px; }
+  .proto-app .invm-toprow { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .proto-app .invm-amount { align-items: flex-start; }
+}

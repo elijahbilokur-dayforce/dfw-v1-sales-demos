@@ -1,0 +1,22 @@
+/* =====================================================================
+   Flex Work V1 — Agency Member · Dashboard → Clients
+   ---------------------------------------------------------------------
+   Thin layer over the shared Clients vocabulary (styles-clients.css):
+   the avatar + name cell and the column sizing for the 4-column client
+   list. Breadcrumbs come from the shared V1.crumb component. Scoped
+   under .proto-app.
+   ===================================================================== */
+
+/* name cell — placeholder avatar + client name */
+.proto-app .amc-name { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.proto-app .amc-avatar {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
+  background: #bcbbbc; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.proto-app .amc-avatar .proto-fa { font-size: 18px; line-height: 1; transform: translateY(2px); }
+
+/* column sizing — Name and Address carry the width */
+.proto-app .amc-table th.amc-c-name { width: 30%; }
+.proto-app .amc-table th.amc-c-addr { width: 38%; }
