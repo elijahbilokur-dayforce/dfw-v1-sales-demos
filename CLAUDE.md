@@ -23,10 +23,12 @@ must run its get_file→Write loop in the main loop, one file per round.
 
 ```
 app/                         Next.js App Router shell
-  page.tsx                   Landing hub (cards → the demos)
+  hub/page.tsx               Landing hub at /hub (cards → the demos)
   layout.tsx, globals.css    Minimal Dayforce-blue chrome
-next.config.ts               /linear and /demos/linear → /demos/linear/index.html
-                             (redirects, NOT rewrites — relative asset paths must resolve)
+next.config.ts               Root rewrites: "/" → the demo's index.html (beforeFiles),
+                             and a catch-all "/:path*" → "/demos/linear/:path*"
+                             (afterFiles) so the demo's RELATIVE asset paths resolve
+                             from the bare origin. /linear + /demos/linear redirect to /.
 docs/claude-design-project/  Verbatim copy of the design project's CLAUDE.md
 public/demos/linear/         THE DEMO — served as static files, untouched by Next
 ```
@@ -85,7 +87,9 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-- `/` — landing hub. `/linear` — the linear demo. `/demos/linear/baseline.html` — free-roam app.
+- `/` — **the linear demo**. `/baseline.html` — free-roam app. `/hub` — landing hub.
+  Watch the afterFiles catch-all when adding Next routes: real files and app routes win,
+  but any new root-level path that collides with a demo file shadows it.
 - The demo is 100% static under `public/`; there is no build step for it. `npm run build`
   only builds the Next shell.
 - Sanity checks after any re-sync: `node --check` every `.js` (not `.jsx` — those are Babel

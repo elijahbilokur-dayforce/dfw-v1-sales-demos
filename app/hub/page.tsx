@@ -16,10 +16,7 @@ export default function Home() {
       </header>
 
       <section className="hub-grid">
-        <a
-          className="demo-card demo-card--primary"
-          href="/demos/linear/index.html"
-        >
+        <a className="demo-card demo-card--primary" href="/">
           <span className="demo-tag">Flagship</span>
           <h2>Linear Demo</h2>
           <p>
@@ -30,7 +27,7 @@ export default function Home() {
           <span className="demo-cta">Launch demo →</span>
         </a>
 
-        <a className="demo-card" href="/demos/linear/baseline.html">
+        <a className="demo-card" href="/baseline.html">
           <span className="demo-tag demo-tag--muted">Reference</span>
           <h2>Baseline App</h2>
           <p>
